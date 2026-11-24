@@ -1,0 +1,1 @@
+# Integrating-OpenCV-into-an-Embedded-FreeRTOS-Project
