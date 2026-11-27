@@ -1,0 +1,3 @@
+capture_001.png writes seen=32
+wall_seconds_first_to_last_capture=59.2
+wall_seconds_per_period=1.91

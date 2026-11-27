@@ -1,0 +1,42 @@
+FreeRTOS tick count printed every 2 s of real time by a diagnostic thread
+(diagnostic build of the first Pipeline 2 version, run with its window hidden; the diagnostic thread is NOT in the submitted code).
+
+BEFORE the 1 ms timer request (vKeepOneMillisecondTick() in that version, vSimulatorSetup() in the final code): ~130 ticks per 2 s = ~65 ticks per real second
+DIAG tick=478 pended=0 sched_susp=0 nesting=0 pending=0x0 current=IDLE
+DIAG tick=608 pended=0 sched_susp=0 nesting=0 pending=0x0 current=IDLE
+DIAG tick=737 pended=0 sched_susp=0 nesting=0 pending=0x0 current=IDLE
+DIAG tick=867 pended=0 sched_susp=0 nesting=0 pending=0x0 current=IDLE
+DIAG tick=998 pended=0 sched_susp=0 nesting=0 pending=0x0 current=IDLE
+DIAG tick=1129 pended=0 sched_susp=0 nesting=0 pending=0x0 current=IDLE
+DIAG tick=1259 pended=0 sched_susp=0 nesting=0 pending=0x2 current=IDLE
+DIAG tick=1391 pended=0 sched_susp=0 nesting=0 pending=0x0 current=IDLE
+DIAG tick=1522 pended=0 sched_susp=0 nesting=0 pending=0x0 current=IDLE
+DIAG tick=1652 pended=0 sched_susp=0 nesting=0 pending=0x0 current=IDLE
+DIAG tick=1784 pended=0 sched_susp=0 nesting=0 pending=0x0 current=IDLE
+DIAG tick=1914 pended=0 sched_susp=0 nesting=0 pending=0x2 current=IDLE
+DIAG tick=2046 pended=0 sched_susp=0 nesting=0 pending=0x0 current=IDLE
+DIAG tick=2176 pended=0 sched_susp=0 nesting=0 pending=0x0 current=IDLE
+DIAG tick=2307 pended=0 sched_susp=0 nesting=0 pending=0x0 current=IDLE
+DIAG tick=2433 pended=0 sched_susp=0 nesting=0 pending=0x0 current=IDLE
+DIAG tick=2563 pended=0 sched_susp=0 nesting=0 pending=0x0 current=IDLE
+DIAG tick=2694 pended=0 sched_susp=0 nesting=0 pending=0x2 current=IDLE
+DIAG tick=2824 pended=0 sched_susp=0 nesting=0 pending=0x2 current=IDLE
+DIAG tick=2950 pended=0 sched_susp=0 nesting=0 pending=0x0 current=IDLE
+DIAG tick=3080 pended=0 sched_susp=0 nesting=0 pending=0x0 current=IDLE
+DIAG tick=3210 pended=0 sched_susp=0 nesting=0 pending=0x0 current=IDLE
+DIAG tick=3339 pended=0 sched_susp=0 nesting=0 pending=0x0 current=IDLE
+
+AFTER the 1 ms timer request: ~1200-1250 ticks per 2 s = ~600 ticks per real second
+DIAG tick=1287 pended=0 sched_susp=0 nesting=0 pending=0x0 current=IDLE
+DIAG tick=2536 pended=0 sched_susp=0 nesting=0 pending=0x0 current=IDLE
+DIAG tick=3759 pended=0 sched_susp=0 nesting=0 pending=0x0 current=IDLE
+DIAG tick=4972 pended=0 sched_susp=0 nesting=0 pending=0x0 current=IDLE
+DIAG tick=6190 pended=0 sched_susp=0 nesting=0 pending=0x0 current=IDLE
+DIAG tick=7404 pended=0 sched_susp=0 nesting=0 pending=0x0 current=IDLE
+DIAG tick=8618 pended=0 sched_susp=0 nesting=0 pending=0x0 current=IDLE
+DIAG tick=9831 pended=0 sched_susp=0 nesting=0 pending=0x0 current=IDLE
+DIAG tick=11040 pended=1 sched_susp=1 nesting=0 pending=0x0 current=Gray
+DIAG tick=12262 pended=0 sched_susp=0 nesting=0 pending=0x0 current=IDLE
+DIAG tick=13517 pended=0 sched_susp=0 nesting=0 pending=0x0 current=IDLE
+DIAG tick=14767 pended=0 sched_susp=0 nesting=0 pending=0x0 current=IDLE
+DIAG tick=16001 pended=4 sched_susp=1 nesting=0 pending=0x0 current=Camera

@@ -1,0 +1,157 @@
+Pipeline 2 freezes caught with cdb (WinDbg), attached non-invasively to the hung process.
+Captured from the FIRST submitted version of Pipeline 2 (same five-task design as the final code).
+'Suspend: 2' = thread suspended by the FreeRTOS Windows port (+1 from the debugger).
+'Suspend: 1' = thread was running (only the debugger's suspend).
+
+=== Case A (submitted code, output redirected to a file): deadlock on the C runtime console lock ===
+The Camera task (highest priority, FreeRTOS thinks it is running) waits inside printf for the
+console lock. The lock belongs to a processing task that the port suspended in the middle of a
+print. Because Camera has the highest priority, FreeRTOS never switches back to the lock owner.
+
+NEST
+00007ff6`e1666008  00000000
+PEND
+00007ff6`e166c640  00000000
+RUNNING
+00007ff6`e166c644  00000001
+SCHEDSUSP
+00007ff6`e166c978  00000000`00000000
+TICK
+00007ff6`e166c958  0000876b
+YIELDPEND
+00007ff6`e166c968  00000000`00000000
+CUR
+((Example011!tskTaskControlBlock*)Example011!pxCurrentTCB)->pcTaskName : "Camera" [Type: char [12]]
+MUTEX
+00007ff6`e166c650  00000000`00000a38
+Handle a38
+    Mutex is Free
+EVENT
+Handle ae8
+    Event Type Auto Reset
+    Event is Waiting
+
+.  0  Id: 880c.676c Suspend: 1 Teb: 00000098`943cc000 Unfrozen
+    ntdll!NtWaitForMultipleObjects+0x14
+    KERNELBASE!WaitForMultipleObjectsEx+0x123
+    KERNELBASE!WaitForMultipleObjects+0x11
+    Example011!prvProcessSimulatedInterrupts+0xaa
+    Example011!xPortStartScheduler+0x17f
+    Example011!vTaskStartScheduler+0x8f
+    Example011!main+0x1f3
+    Example011!invoke_main+0x39
+    Example011!__scrt_common_main_seh+0x132
+    Example011!__scrt_common_main+0xe
+    Example011!mainCRTStartup+0xe
+    KERNEL32!BaseThreadInitThunk+0x17
+    ntdll!RtlUserThreadStart+0x2c
+
+21  Id: 880c.2798 Suspend: 2 Teb: 00000098`9423e000 Unfrozen
+    ntdll!NtWaitForAlertByThreadId+0x14
+    ntdll!RtlpWaitOnCriticalSection+0x5ad
+    ntdll!RtlpEnterCriticalSectionContended+0x1ef
+    ntdll!RtlEnterCriticalSection+0xf2
+    ucrtbased!lock_file+0x2d
+    MSVCP140D!std::basic_filebuf<char,std::char_traits<char> >::_Lock+0x2a
+    Example011!std::basic_ostream<char,std::char_traits<char> >::_Sentry_base::_Sentry_base+0x84
+    Example011!std::basic_ostream<char,std::char_traits<char> >::sentry::sentry+0x38
+    Example011!std::operator<<<std::char_traits<char> >+0xff
+    Example011!img_invert_process+0x256
+    Example011!InvertCallback+0x38
+    Example011!vProcessingTask+0x6c
+    KERNEL32!BaseThreadInitThunk+0x17
+    ntdll!RtlUserThreadStart+0x2c
+
+22  Id: 880c.86cc Suspend: 2 Teb: 00000098`94240000 Unfrozen
+    ntdll!NtReleaseMutant+0x14
+    KERNELBASE!ReleaseMutex+0xd
+    Example011!vPortExitCritical+0x90
+    Example011!ulTaskNotifyTake+0xed
+    Example011!vProcessingTask+0x3a
+    KERNEL32!BaseThreadInitThunk+0x17
+    ntdll!RtlUserThreadStart+0x2c
+
+23  Id: 880c.8814 Suspend: 2 Teb: 00000098`94242000 Unfrozen
+    ntdll!NtWaitForAlertByThreadId+0x14
+    ntdll!RtlpWaitOnCriticalSection+0x5ad
+    ntdll!RtlpEnterCriticalSectionContended+0x1ef
+    ntdll!RtlEnterCriticalSection+0xf2
+    ucrtbased!lock_file+0x2d
+    MSVCP140D!std::basic_filebuf<char,std::char_traits<char> >::_Lock+0x2a
+    Example011!std::basic_ostream<char,std::char_traits<char> >::_Sentry_base::_Sentry_base+0x84
+    Example011!std::basic_ostream<char,std::char_traits<char> >::sentry::sentry+0x38
+    Example011!std::operator<<<std::char_traits<char> >+0xff
+    Example011!img_blur_process+0x284
+    Example011!BlurCallback+0x38
+    Example011!vProcessingTask+0x6c
+    KERNEL32!BaseThreadInitThunk+0x17
+    ntdll!RtlUserThreadStart+0x2c
+
+25  Id: 880c.8538 Suspend: 1 Teb: 00000098`94246000 Unfrozen
+    ntdll!NtWaitForAlertByThreadId+0x14
+    ntdll!RtlpWaitOnCriticalSection+0x5ad
+    ntdll!RtlpEnterCriticalSectionContended+0x1ef
+    ntdll!RtlEnterCriticalSection+0xf2
+    ucrtbased!lock_file+0x2d
+    ucrtbased!ferror+0x3c6
+    ucrtbased!_p__commode+0xada
+    ucrtbased!_p__commode+0xbd8
+    ucrtbased!_p__commode+0x188a
+    ucrtbased!_stdio_common_vfprintf+0x5c
+    Example011!_vfprintf_l+0x5e
+    Example011!printf+0x74
+    Example011!vCameraTask+0x97
+    KERNEL32!BaseThreadInitThunk+0x17
+    ntdll!RtlUserThreadStart+0x2c
+
+26  Id: 880c.dd4 Suspend: 2 Teb: 00000098`94248000 Unfrozen
+    Example011!prvIdleTask+0x2b
+    KERNEL32!BaseThreadInitThunk+0x17
+    ntdll!RtlUserThreadStart+0x2c
+
+27  Id: 880c.9dc Suspend: 1 Teb: 00000098`9424a000 Unfrozen
+    ntdll!NtDelayExecution+0x14
+    ntdll!RtlDelayExecution+0x34
+    KERNELBASE!SleepEx+0x91
+    Example011!prvSimulatedPeripheralTimer+0x95
+    KERNEL32!BaseThreadInitThunk+0x17
+    ntdll!RtlUserThreadStart+0x2c
+
+=== Case B (submitted code, output redirected to a file): task kept running after a yield ===
+After frame 1 the Camera task should have blocked in vTaskDelayUntil, but its thread kept running
+and is spinning in vListInsert (corrupted kernel list). The four processing-task threads and the
+Idle thread were never started (still at RtlUserThreadStart).
+
+.  0  Id: 8560.7c58 Suspend: 1 Teb: 0000002c`09f35000 Unfrozen
+    ntdll!NtWaitForMultipleObjects+0x14
+    KERNELBASE!WaitForMultipleObjectsEx+0x123
+    *** WARNING: Unable to verify checksum for E:\Education\Engineering\Embedded Systems Project\_verify\Pipeline2_MultiTask\Embedded_Project\x64\Debug\Example011.exe
+    KERNELBASE!WaitForMultipleObjects+0x11
+    Example011!prvProcessSimulatedInterrupts+0xaa
+    Example011!xPortStartScheduler+0x17f
+    Example011!vTaskStartScheduler+0x8f
+    Example011!main+0x1f3
+    Example011!invoke_main+0x39
+    Example011!__scrt_common_main_seh+0x132
+    Example011!__scrt_common_main+0xe
+    Example011!mainCRTStartup+0xe
+    KERNEL32!BaseThreadInitThunk+0x17
+    ntdll!RtlUserThreadStart+0x2c
+
+26  Id: 8560.85cc Suspend: 1 Teb: 0000002c`09faf000 Unfrozen
+    Example011!vListInsert+0x74
+    Example011!vTaskPlaceOnEventList+0x60
+    Example011!xQueueGenericReceive+0x2f0
+    Example011!vCameraTask+0x73
+    KERNEL32!BaseThreadInitThunk+0x17
+    ntdll!RtlUserThreadStart+0x2c
+
+28  Id: 8560.59b4 Suspend: 1 Teb: 0000002c`09fb3000 Unfrozen
+    ntdll!NtDelayExecution+0x14
+    ntdll!RtlDelayExecution+0x34
+    KERNELBASE!SleepEx+0x91
+    Example011!prvSimulatedPeripheralTimer+0x95
+    KERNEL32!BaseThreadInitThunk+0x17
+    ntdll!RtlUserThreadStart+0x2c
+
+(The four never-started task threads show only 'ntdll!RtlUserThreadStart' with Suspend: 2.)

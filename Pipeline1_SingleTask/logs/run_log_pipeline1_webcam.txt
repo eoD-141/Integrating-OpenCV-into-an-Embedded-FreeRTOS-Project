@@ -1,0 +1,420 @@
+[cam] Trying index 0 with CAP_DSHOW
+[cam] Camera OPENED: index 0 with CAP_DSHOW
+Pipeline 1 started.
+
+===== Pipeline 1 - cycle 1 (tick 1) =====
+[cam] saved Images\capture_001.png
+Camera Success!
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
+Invert Success!
+img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
+Gray Success!
+img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+Cycle 1 done in 99 ms
+
+===== Pipeline 1 - cycle 2 (tick 1001) =====
+[cam] saved Images\capture_001.png
+Camera Success!
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
+Invert Success!
+img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
+Gray Success!
+img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+Cycle 2 done in 64 ms
+
+===== Pipeline 1 - cycle 3 (tick 2001) =====
+[cam] saved Images\capture_001.png
+Camera Success!
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
+Invert Success!
+img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
+Gray Success!
+img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+Cycle 3 done in 64 ms
+
+===== Pipeline 1 - cycle 4 (tick 3001) =====
+[cam] saved Images\capture_001.png
+Camera Success!
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
+Invert Success!
+img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
+Gray Success!
+img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+Cycle 4 done in 61 ms
+
+===== Pipeline 1 - cycle 5 (tick 4001) =====
+[cam] saved Images\capture_001.png
+Camera Success!
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
+Invert Success!
+img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
+Gray Success!
+img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+Cycle 5 done in 69 ms
+
+===== Pipeline 1 - cycle 6 (tick 5001) =====
+[cam] saved Images\capture_001.png
+Camera Success!
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
+Invert Success!
+img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
+Gray Success!
+img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+Cycle 6 done in 63 ms
+
+===== Pipeline 1 - cycle 7 (tick 6001) =====
+[cam] saved Images\capture_001.png
+Camera Success!
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
+Invert Success!
+img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
+Gray Success!
+img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+Cycle 7 done in 66 ms
+
+===== Pipeline 1 - cycle 8 (tick 7001) =====
+[cam] saved Images\capture_001.png
+Camera Success!
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
+Invert Success!
+img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
+Gray Success!
+img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+Cycle 8 done in 65 ms
+
+===== Pipeline 1 - cycle 9 (tick 8001) =====
+[cam] saved Images\capture_001.png
+Camera Success!
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
+Invert Success!
+img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
+Gray Success!
+img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+Cycle 9 done in 66 ms
+
+===== Pipeline 1 - cycle 10 (tick 9001) =====
+[cam] saved Images\capture_001.png
+Camera Success!
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
+Invert Success!
+img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
+Gray Success!
+img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+Cycle 10 done in 66 ms
+
+===== Pipeline 1 - cycle 11 (tick 10001) =====
+[cam] saved Images\capture_001.png
+Camera Success!
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
+Invert Success!
+img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
+Gray Success!
+img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+Cycle 11 done in 62 ms
+
+===== Pipeline 1 - cycle 12 (tick 11001) =====
+[cam] saved Images\capture_001.png
+Camera Success!
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
+Invert Success!
+img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
+Gray Success!
+img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+Cycle 12 done in 59 ms
+
+===== Pipeline 1 - cycle 13 (tick 12001) =====
+[cam] saved Images\capture_001.png
+Camera Success!
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
+Invert Success!
+img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
+Gray Success!
+img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+Cycle 13 done in 63 ms
+
+===== Pipeline 1 - cycle 14 (tick 13001) =====
+[cam] saved Images\capture_001.png
+Camera Success!
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
+Invert Success!
+img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
+Gray Success!
+img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+Cycle 14 done in 61 ms
+
+===== Pipeline 1 - cycle 15 (tick 14001) =====
+[cam] saved Images\capture_001.png
+Camera Success!
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
+Invert Success!
+img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
+Gray Success!
+img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+Cycle 15 done in 61 ms
+
+===== Pipeline 1 - cycle 16 (tick 15001) =====
+[cam] saved Images\capture_001.png
+Camera Success!
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
+Invert Success!
+img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
+Gray Success!
+img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+Cycle 16 done in 59 ms
+
+===== Pipeline 1 - cycle 17 (tick 16001) =====
+[cam] saved Images\capture_001.png
+Camera Success!
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
+Invert Success!
+img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
+Gray Success!
+img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+Cycle 17 done in 63 ms
+
+===== Pipeline 1 - cycle 18 (tick 17001) =====
+[cam] saved Images\capture_001.png
+Camera Success!
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
+Invert Success!
+img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
+Gray Success!
+img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+Cycle 18 done in 66 ms
+
+===== Pipeline 1 - cycle 19 (tick 18001) =====
+[cam] saved Images\capture_001.png
+Camera Success!
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
+Invert Success!
+img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
+Gray Success!
+img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+Cycle 19 done in 64 ms
+
+===== Pipeline 1 - cycle 20 (tick 19001) =====
+[cam] saved Images\capture_001.png
+Camera Success!
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
+Invert Success!
+img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
+Gray Success!
+img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+Cycle 20 done in 68 ms
+
+===== Pipeline 1 - cycle 21 (tick 20001) =====
+[cam] saved Images\capture_001.png
+Camera Success!
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
+Invert Success!
+img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
+Gray Success!
+img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+Cycle 21 done in 66 ms
+
+===== Pipeline 1 - cycle 22 (tick 21001) =====
+[cam] saved Images\capture_001.png
+Camera Success!
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
+Invert Success!
+img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
+Gray Success!
+img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+Cycle 22 done in 71 ms
+
+===== Pipeline 1 - cycle 23 (tick 22001) =====
+[cam] saved Images\capture_001.png
+Camera Success!
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
+Invert Success!
+img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
+Gray Success!
+img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+Cycle 23 done in 63 ms
+
+===== Pipeline 1 - cycle 24 (tick 23001) =====
+[cam] saved Images\capture_001.png
+Camera Success!
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
+Invert Success!
+img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
+Gray Success!
+img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+Cycle 24 done in 66 ms
+
+===== Pipeline 1 - cycle 25 (tick 24001) =====
+[cam] saved Images\capture_001.png
+Camera Success!
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
+Invert Success!
+img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
+Gray Success!
+img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+Cycle 25 done in 66 ms
+
+===== Pipeline 1 - cycle 26 (tick 25001) =====
+[cam] saved Images\capture_001.png
+Camera Success!
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
+Invert Success!
+img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
+Gray Success!
+img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+Cycle 26 done in 67 ms
+
+===== Pipeline 1 - cycle 27 (tick 26001) =====
+[cam] saved Images\capture_001.png
+Camera Success!
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
+Invert Success!
+img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
+Gray Success!
+img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+Cycle 27 done in 69 ms
+
+===== Pipeline 1 - cycle 28 (tick 27001) =====
+[cam] saved Images\capture_001.png
+Camera Success!
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
+Invert Success!
+img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
+Gray Success!
+img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+Cycle 28 done in 60 ms
+
+===== Pipeline 1 - cycle 29 (tick 28001) =====
+[cam] saved Images\capture_001.png
+Camera Success!
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
+Invert Success!
+img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
+Gray Success!
+img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+Cycle 29 done in 62 ms
+
+===== Pipeline 1 - cycle 30 (tick 29001) =====
+[cam] saved Images\capture_001.png
+Camera Success!
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
+Invert Success!
+img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
+Gray Success!
+img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+Cycle 30 done in 58 ms
+
+===== Pipeline 1 - cycle 31 (tick 30001) =====
+[cam] saved Images\capture_001.png
+Camera Success!
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
+Invert Success!
+img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
+Gray Success!
+img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+Cycle 31 done in 61 ms
+
+===== Pipeline 1 - cycle 32 (tick 31001) =====
+[cam] saved Images\capture_001.png
+Camera Success!
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
+Invert Success!
+img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
+Gray Success!
+img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+Cycle 32 done in 59 ms
+
