@@ -1,0 +1,17 @@
+# Visual Studio build output and caches
+.vs/
+x64/
+Debug/
+Release/
+*.obj
+*.pdb
+*.ilk
+*.idb
+*.tlog
+*.exe
+
+# OpenCV is copied in from the course zip (about 900 MB)
+**/opencv/
+
+# Images written at run time
+**/Embedded_Project/Images/*.png
