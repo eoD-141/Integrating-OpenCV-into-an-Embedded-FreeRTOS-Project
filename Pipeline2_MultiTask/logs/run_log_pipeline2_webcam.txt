@@ -5,22 +5,22 @@ Pipeline 2 started.
 ===== Pipeline 2 - frame 1 (tick 1) =====
 [cam] saved Images\capture_001.png
 Camera Success!
-[tick    41] Invert task started
-[tick    42] Gray task started
-[tick    43] Blur task started
-[tick    44] Edge task started
-img_edge_process: Images\capture_001.png -> Images\edge_detection_001.png
-Edge Success!
-[tick   104] Edge task finished
+[tick    39] Invert task started
+[tick    40] Gray task started
+[tick    41] Blur task started
+[tick    42] Edge task started
 img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
 Gray Success!
-[tick   105] Gray task finished
+[tick   128] Gray task finished
+img_edge_process: Images\capture_001.png -> Images\edge_detection_001.png
+Edge Success!
+[tick   132] Edge task finished
 img_invert_process: Images\capture_001.png -> Images\invert_001.png
 Invert Success!
-[tick   108] Invert task finished
+[tick   132] Invert task finished
 img_blur_process: Images\capture_001.png -> Images\blur_001.png
 Blur Success!
-[tick   117] Blur task finished
+[tick   143] Blur task finished
 
 ===== Pipeline 2 - frame 2 (tick 1001) =====
 [cam] saved Images\capture_001.png
@@ -29,18 +29,18 @@ Camera Success!
 [tick  1012] Gray task started
 [tick  1013] Blur task started
 [tick  1014] Edge task started
-img_edge_process: Images\capture_001.png -> Images\edge_detection_001.png
-Edge Success!
-[tick  1058] Edge task finished
 img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
 Gray Success!
-[tick  1063] Gray task finished
+[tick  1068] Gray task finished
+img_edge_process: Images\capture_001.png -> Images\edge_detection_001.png
+Edge Success!
+[tick  1069] Edge task finished
 img_invert_process: Images\capture_001.png -> Images\invert_001.png
 Invert Success!
-[tick  1073] Invert task finished
+[tick  1079] Invert task finished
 img_blur_process: Images\capture_001.png -> Images\blur_001.png
 Blur Success!
-[tick  1081] Blur task finished
+[tick  1084] Blur task finished
 
 ===== Pipeline 2 - frame 3 (tick 2001) =====
 [cam] saved Images\capture_001.png
@@ -49,118 +49,118 @@ Camera Success!
 [tick  2013] Gray task started
 [tick  2014] Blur task started
 [tick  2015] Edge task started
-img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
-Gray Success!
-[tick  2065] Gray task finished
 img_edge_process: Images\capture_001.png -> Images\edge_detection_001.png
 Edge Success!
-[tick  2069] Edge task finished
-img_invert_process: Images\capture_001.png -> Images\invert_001.png
-Invert Success!
-[tick  2075] Invert task finished
+[tick  2059] Edge task finished
+img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
+Gray Success!
+[tick  2067] Gray task finished
 img_blur_process: Images\capture_001.png -> Images\blur_001.png
 Blur Success!
-[tick  2083] Blur task finished
+[tick  2077] Blur task finished
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
+Invert Success!
+[tick  2078] Invert task finished
 
 ===== Pipeline 2 - frame 4 (tick 3001) =====
 [cam] saved Images\capture_001.png
 Camera Success!
-[tick  3012] Invert task started
-[tick  3013] Gray task started
-[tick  3014] Blur task started
-[tick  3015] Edge task started
+[tick  3014] Invert task started
+[tick  3015] Gray task started
+[tick  3016] Blur task started
+[tick  3017] Edge task started
 img_edge_process: Images\capture_001.png -> Images\edge_detection_001.png
 Edge Success!
-[tick  3051] Edge task finished
+[tick  3069] Edge task finished
 img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
 Gray Success!
-[tick  3056] Gray task finished
+[tick  3070] Gray task finished
 img_invert_process: Images\capture_001.png -> Images\invert_001.png
 Invert Success!
-[tick  3067] Invert task finished
+[tick  3077] Invert task finished
 img_blur_process: Images\capture_001.png -> Images\blur_001.png
 Blur Success!
-[tick  3074] Blur task finished
+[tick  3085] Blur task finished
 
 ===== Pipeline 2 - frame 5 (tick 4001) =====
 [cam] saved Images\capture_001.png
 Camera Success!
-[tick  4010] Invert task started
-[tick  4011] Gray task started
-[tick  4012] Blur task started
-[tick  4013] Edge task started
+[tick  4013] Invert task started
+[tick  4014] Gray task started
+[tick  4015] Blur task started
+[tick  4016] Edge task started
 img_edge_process: Images\capture_001.png -> Images\edge_detection_001.png
 Edge Success!
-[tick  4061] Edge task finished
+[tick  4072] Edge task finished
 img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
 Gray Success!
-[tick  4069] Gray task finished
+[tick  4076] Gray task finished
 img_invert_process: Images\capture_001.png -> Images\invert_001.png
 Invert Success!
-[tick  4075] Invert task finished
+[tick  4083] Invert task finished
 img_blur_process: Images\capture_001.png -> Images\blur_001.png
 Blur Success!
-[tick  4078] Blur task finished
+[tick  4085] Blur task finished
 
 ===== Pipeline 2 - frame 6 (tick 5001) =====
 [cam] saved Images\capture_001.png
 Camera Success!
-[tick  5011] Invert task started
-[tick  5012] Gray task started
-[tick  5013] Blur task started
-[tick  5014] Edge task started
+[tick  5012] Invert task started
+[tick  5013] Gray task started
+[tick  5014] Blur task started
+[tick  5015] Edge task started
 img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
 Gray Success!
-[tick  5060] Gray task finished
+[tick  5069] Gray task finished
 img_edge_process: Images\capture_001.png -> Images\edge_detection_001.png
 Edge Success!
-[tick  5061] Edge task finished
+[tick  5077] Edge task finished
 img_invert_process: Images\capture_001.png -> Images\invert_001.png
 Invert Success!
-[tick  5073] Invert task finished
+[tick  5086] Invert task finished
 img_blur_process: Images\capture_001.png -> Images\blur_001.png
 Blur Success!
-[tick  5080] Blur task finished
+[tick  5095] Blur task finished
 
 ===== Pipeline 2 - frame 7 (tick 6001) =====
 [cam] saved Images\capture_001.png
 Camera Success!
-[tick  6012] Invert task started
-[tick  6013] Gray task started
-[tick  6014] Blur task started
-[tick  6015] Edge task started
+[tick  6011] Invert task started
+[tick  6012] Gray task started
+[tick  6013] Blur task started
+[tick  6014] Edge task started
 img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
 Gray Success!
-[tick  6061] Gray task finished
+[tick  6088] Gray task finished
 img_edge_process: Images\capture_001.png -> Images\edge_detection_001.png
 Edge Success!
-[tick  6075] Edge task finished
+[tick  6093] Edge task finished
 img_invert_process: Images\capture_001.png -> Images\invert_001.png
 Invert Success!
-[tick  6079] Invert task finished
+[tick  6101] Invert task finished
 img_blur_process: Images\capture_001.png -> Images\blur_001.png
 Blur Success!
-[tick  6084] Blur task finished
+[tick  6109] Blur task finished
 
 ===== Pipeline 2 - frame 8 (tick 7001) =====
 [cam] saved Images\capture_001.png
 Camera Success!
-[tick  7011] Invert task started
-[tick  7012] Gray task started
-[tick  7013] Blur task started
-[tick  7014] Edge task started
+[tick  7012] Invert task started
+[tick  7013] Gray task started
+[tick  7014] Blur task started
+[tick  7015] Edge task started
 img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
 Gray Success!
-[tick  7068] Gray task finished
+[tick  7065] Gray task finished
 img_edge_process: Images\capture_001.png -> Images\edge_detection_001.png
 Edge Success!
-[tick  7075] Edge task finished
+[tick  7080] Edge task finished
 img_invert_process: Images\capture_001.png -> Images\invert_001.png
 Invert Success!
-[tick  7075] Invert task finished
+[tick  7082] Invert task finished
 img_blur_process: Images\capture_001.png -> Images\blur_001.png
 Blur Success!
-[tick  7079] Blur task finished
+[tick  7089] Blur task finished
 
 ===== Pipeline 2 - frame 9 (tick 8001) =====
 [cam] saved Images\capture_001.png
@@ -171,56 +171,56 @@ Camera Success!
 [tick  8015] Edge task started
 img_edge_process: Images\capture_001.png -> Images\edge_detection_001.png
 Edge Success!
-[tick  8071] Edge task finished
+[tick  8063] Edge task finished
 img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
 Gray Success!
-[tick  8076] Gray task finished
+[tick  8071] Gray task finished
 img_invert_process: Images\capture_001.png -> Images\invert_001.png
 Invert Success!
-[tick  8081] Invert task finished
+[tick  8078] Invert task finished
 img_blur_process: Images\capture_001.png -> Images\blur_001.png
 Blur Success!
-[tick  8085] Blur task finished
+[tick  8079] Blur task finished
 
 ===== Pipeline 2 - frame 10 (tick 9001) =====
 [cam] saved Images\capture_001.png
 Camera Success!
-[tick  9011] Invert task started
-[tick  9012] Gray task started
-[tick  9013] Blur task started
-[tick  9014] Edge task started
+[tick  9012] Invert task started
+[tick  9013] Gray task started
+[tick  9014] Blur task started
+[tick  9015] Edge task started
 img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
 Gray Success!
-[tick  9060] Gray task finished
-img_invert_process: Images\capture_001.png -> Images\invert_001.png
-Invert Success!
-[tick  9078] Invert task finished
+[tick  9073] Gray task finished
 img_edge_process: Images\capture_001.png -> Images\edge_detection_001.png
 Edge Success!
-[tick  9082] Edge task finished
+[tick  9077] Edge task finished
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
+Invert Success!
+[tick  9085] Invert task finished
 img_blur_process: Images\capture_001.png -> Images\blur_001.png
 Blur Success!
-[tick  9085] Blur task finished
+[tick  9087] Blur task finished
 
 ===== Pipeline 2 - frame 11 (tick 10001) =====
 [cam] saved Images\capture_001.png
 Camera Success!
-[tick 10011] Invert task started
-[tick 10012] Gray task started
-[tick 10013] Blur task started
-[tick 10014] Edge task started
-img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
-Gray Success!
-[tick 10060] Gray task finished
+[tick 10012] Invert task started
+[tick 10013] Gray task started
+[tick 10014] Blur task started
+[tick 10015] Edge task started
 img_edge_process: Images\capture_001.png -> Images\edge_detection_001.png
 Edge Success!
-[tick 10061] Edge task finished
+[tick 10071] Edge task finished
+img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
+Gray Success!
+[tick 10076] Gray task finished
 img_invert_process: Images\capture_001.png -> Images\invert_001.png
 Invert Success!
-[tick 10070] Invert task finished
+[tick 10082] Invert task finished
 img_blur_process: Images\capture_001.png -> Images\blur_001.png
 Blur Success!
-[tick 10078] Blur task finished
+[tick 10085] Blur task finished
 
 ===== Pipeline 2 - frame 12 (tick 11001) =====
 [cam] saved Images\capture_001.png
@@ -231,56 +231,56 @@ Camera Success!
 [tick 11014] Edge task started
 img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
 Gray Success!
-[tick 11056] Gray task finished
+[tick 11060] Gray task finished
 img_edge_process: Images\capture_001.png -> Images\edge_detection_001.png
 Edge Success!
-[tick 11057] Edge task finished
+[tick 11073] Edge task finished
 img_invert_process: Images\capture_001.png -> Images\invert_001.png
 Invert Success!
-[tick 11070] Invert task finished
+[tick 11075] Invert task finished
 img_blur_process: Images\capture_001.png -> Images\blur_001.png
 Blur Success!
-[tick 11072] Blur task finished
+[tick 11078] Blur task finished
 
 ===== Pipeline 2 - frame 13 (tick 12001) =====
 [cam] saved Images\capture_001.png
 Camera Success!
-[tick 12010] Invert task started
-[tick 12011] Gray task started
-[tick 12012] Blur task started
-[tick 12013] Edge task started
+[tick 12015] Invert task started
+[tick 12016] Gray task started
+[tick 12017] Blur task started
+[tick 12018] Edge task started
 img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
 Gray Success!
-[tick 12059] Gray task finished
+[tick 12080] Gray task finished
 img_edge_process: Images\capture_001.png -> Images\edge_detection_001.png
 Edge Success!
-[tick 12072] Edge task finished
+[tick 12081] Edge task finished
 img_invert_process: Images\capture_001.png -> Images\invert_001.png
 Invert Success!
-[tick 12072] Invert task finished
+[tick 12088] Invert task finished
 img_blur_process: Images\capture_001.png -> Images\blur_001.png
 Blur Success!
-[tick 12076] Blur task finished
+[tick 12096] Blur task finished
 
 ===== Pipeline 2 - frame 14 (tick 13001) =====
 [cam] saved Images\capture_001.png
 Camera Success!
-[tick 13015] Invert task started
-[tick 13016] Gray task started
-[tick 13017] Blur task started
-[tick 13018] Edge task started
-img_edge_process: Images\capture_001.png -> Images\edge_detection_001.png
-Edge Success!
-[tick 13066] Edge task finished
+[tick 13014] Invert task started
+[tick 13015] Gray task started
+[tick 13016] Blur task started
+[tick 13017] Edge task started
 img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
 Gray Success!
-[tick 13074] Gray task finished
+[tick 13071] Gray task finished
+img_edge_process: Images\capture_001.png -> Images\edge_detection_001.png
+Edge Success!
+[tick 13076] Edge task finished
 img_invert_process: Images\capture_001.png -> Images\invert_001.png
 Invert Success!
-[tick 13078] Invert task finished
+[tick 13085] Invert task finished
 img_blur_process: Images\capture_001.png -> Images\blur_001.png
 Blur Success!
-[tick 13082] Blur task finished
+[tick 13089] Blur task finished
 
 ===== Pipeline 2 - frame 15 (tick 14001) =====
 [cam] saved Images\capture_001.png
@@ -291,136 +291,136 @@ Camera Success!
 [tick 14015] Edge task started
 img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
 Gray Success!
-[tick 14073] Gray task finished
-img_invert_process: Images\capture_001.png -> Images\invert_001.png
-Invert Success!
-[tick 14078] Invert task finished
+[tick 14065] Gray task finished
 img_edge_process: Images\capture_001.png -> Images\edge_detection_001.png
 Edge Success!
-[tick 14079] Edge task finished
+[tick 14074] Edge task finished
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
+Invert Success!
+[tick 14083] Invert task finished
 img_blur_process: Images\capture_001.png -> Images\blur_001.png
 Blur Success!
-[tick 14084] Blur task finished
+[tick 14086] Blur task finished
 
 ===== Pipeline 2 - frame 16 (tick 15001) =====
 [cam] saved Images\capture_001.png
 Camera Success!
-[tick 15010] Invert task started
-[tick 15011] Gray task started
-[tick 15012] Blur task started
-[tick 15013] Edge task started
+[tick 15018] Invert task started
+[tick 15019] Gray task started
+[tick 15020] Blur task started
+[tick 15021] Edge task started
 img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
 Gray Success!
-[tick 15059] Gray task finished
+[tick 15075] Gray task finished
 img_edge_process: Images\capture_001.png -> Images\edge_detection_001.png
 Edge Success!
-[tick 15064] Edge task finished
+[tick 15080] Edge task finished
 img_invert_process: Images\capture_001.png -> Images\invert_001.png
 Invert Success!
-[tick 15070] Invert task finished
+[tick 15091] Invert task finished
 img_blur_process: Images\capture_001.png -> Images\blur_001.png
 Blur Success!
-[tick 15078] Blur task finished
+[tick 15098] Blur task finished
 
 ===== Pipeline 2 - frame 17 (tick 16001) =====
 [cam] saved Images\capture_001.png
 Camera Success!
-[tick 16011] Invert task started
-[tick 16012] Gray task started
-[tick 16013] Blur task started
-[tick 16014] Edge task started
-img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
-Gray Success!
-[tick 16056] Gray task finished
+[tick 16012] Invert task started
+[tick 16013] Gray task started
+[tick 16014] Blur task started
+[tick 16015] Edge task started
 img_edge_process: Images\capture_001.png -> Images\edge_detection_001.png
 Edge Success!
-[tick 16057] Edge task finished
+[tick 16067] Edge task finished
+img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
+Gray Success!
+[tick 16080] Gray task finished
 img_invert_process: Images\capture_001.png -> Images\invert_001.png
 Invert Success!
-[tick 16067] Invert task finished
+[tick 16087] Invert task finished
 img_blur_process: Images\capture_001.png -> Images\blur_001.png
 Blur Success!
-[tick 16075] Blur task finished
+[tick 16090] Blur task finished
 
 ===== Pipeline 2 - frame 18 (tick 17001) =====
 [cam] saved Images\capture_001.png
 Camera Success!
-[tick 17010] Invert task started
-[tick 17011] Gray task started
-[tick 17012] Blur task started
-[tick 17013] Edge task started
+[tick 17011] Invert task started
+[tick 17012] Gray task started
+[tick 17013] Blur task started
+[tick 17014] Edge task started
 img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
 Gray Success!
-[tick 17059] Gray task finished
-img_edge_process: Images\capture_001.png -> Images\edge_detection_001.png
-Edge Success!
-[tick 17073] Edge task finished
+[tick 17072] Gray task finished
 img_invert_process: Images\capture_001.png -> Images\invert_001.png
 Invert Success!
-[tick 17078] Invert task finished
+[tick 17086] Invert task finished
+img_edge_process: Images\capture_001.png -> Images\edge_detection_001.png
+Edge Success!
+[tick 17093] Edge task finished
 img_blur_process: Images\capture_001.png -> Images\blur_001.png
 Blur Success!
-[tick 17081] Blur task finished
+[tick 17094] Blur task finished
 
 ===== Pipeline 2 - frame 19 (tick 18001) =====
 [cam] saved Images\capture_001.png
 Camera Success!
-[tick 18010] Invert task started
-[tick 18011] Gray task started
-[tick 18012] Blur task started
-[tick 18013] Edge task started
+[tick 18011] Invert task started
+[tick 18012] Gray task started
+[tick 18013] Blur task started
+[tick 18014] Edge task started
 img_edge_process: Images\capture_001.png -> Images\edge_detection_001.png
 Edge Success!
-[tick 18061] Edge task finished
+[tick 18058] Edge task finished
 img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
 Gray Success!
-[tick 18062] Gray task finished
+[tick 18066] Gray task finished
 img_invert_process: Images\capture_001.png -> Images\invert_001.png
 Invert Success!
-[tick 18074] Invert task finished
+[tick 18078] Invert task finished
 img_blur_process: Images\capture_001.png -> Images\blur_001.png
 Blur Success!
-[tick 18080] Blur task finished
+[tick 18084] Blur task finished
 
 ===== Pipeline 2 - frame 20 (tick 19001) =====
 [cam] saved Images\capture_001.png
 Camera Success!
-[tick 19011] Invert task started
-[tick 19012] Gray task started
-[tick 19013] Blur task started
-[tick 19014] Edge task started
-img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
-Gray Success!
-[tick 19056] Gray task finished
+[tick 19012] Invert task started
+[tick 19013] Gray task started
+[tick 19014] Blur task started
+[tick 19015] Edge task started
 img_edge_process: Images\capture_001.png -> Images\edge_detection_001.png
 Edge Success!
-[tick 19064] Edge task finished
+[tick 19071] Edge task finished
+img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
+Gray Success!
+[tick 19083] Gray task finished
 img_invert_process: Images\capture_001.png -> Images\invert_001.png
 Invert Success!
-[tick 19070] Invert task finished
+[tick 19084] Invert task finished
 img_blur_process: Images\capture_001.png -> Images\blur_001.png
 Blur Success!
-[tick 19076] Blur task finished
+[tick 19089] Blur task finished
 
 ===== Pipeline 2 - frame 21 (tick 20001) =====
 [cam] saved Images\capture_001.png
 Camera Success!
-[tick 20013] Invert task started
-[tick 20014] Gray task started
-[tick 20015] Blur task started
-[tick 20016] Edge task started
+[tick 20012] Invert task started
+[tick 20013] Gray task started
+[tick 20014] Blur task started
+[tick 20015] Edge task started
 img_edge_process: Images\capture_001.png -> Images\edge_detection_001.png
 Edge Success!
-[tick 20060] Edge task finished
+[tick 20059] Edge task finished
 img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
 Gray Success!
-[tick 20061] Gray task finished
+[tick 20075] Gray task finished
 img_invert_process: Images\capture_001.png -> Images\invert_001.png
 Invert Success!
-[tick 20073] Invert task finished
+[tick 20081] Invert task finished
 img_blur_process: Images\capture_001.png -> Images\blur_001.png
 Blur Success!
-[tick 20078] Blur task finished
+[tick 20084] Blur task finished
 
 ===== Pipeline 2 - frame 22 (tick 21001) =====
 [cam] saved Images\capture_001.png
@@ -429,178 +429,178 @@ Camera Success!
 [tick 21013] Gray task started
 [tick 21014] Blur task started
 [tick 21015] Edge task started
-img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
-Gray Success!
-[tick 21057] Gray task finished
 img_edge_process: Images\capture_001.png -> Images\edge_detection_001.png
 Edge Success!
-[tick 21058] Edge task finished
-img_invert_process: Images\capture_001.png -> Images\invert_001.png
-Invert Success!
-[tick 21070] Invert task finished
+[tick 21075] Edge task finished
+img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
+Gray Success!
+[tick 21083] Gray task finished
 img_blur_process: Images\capture_001.png -> Images\blur_001.png
 Blur Success!
-[tick 21076] Blur task finished
+[tick 21091] Blur task finished
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
+Invert Success!
+[tick 21094] Invert task finished
 
 ===== Pipeline 2 - frame 23 (tick 22001) =====
 [cam] saved Images\capture_001.png
 Camera Success!
-[tick 22011] Invert task started
-[tick 22012] Gray task started
-[tick 22013] Blur task started
-[tick 22014] Edge task started
-img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
-Gray Success!
-[tick 22060] Gray task finished
+[tick 22010] Invert task started
+[tick 22011] Gray task started
+[tick 22012] Blur task started
+[tick 22013] Edge task started
 img_edge_process: Images\capture_001.png -> Images\edge_detection_001.png
 Edge Success!
-[tick 22061] Edge task finished
+[tick 22065] Edge task finished
+img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
+Gray Success!
+[tick 22072] Gray task finished
 img_invert_process: Images\capture_001.png -> Images\invert_001.png
 Invert Success!
-[tick 22070] Invert task finished
+[tick 22080] Invert task finished
 img_blur_process: Images\capture_001.png -> Images\blur_001.png
 Blur Success!
-[tick 22079] Blur task finished
+[tick 22084] Blur task finished
 
 ===== Pipeline 2 - frame 24 (tick 23001) =====
 [cam] saved Images\capture_001.png
 Camera Success!
-[tick 23013] Invert task started
-[tick 23014] Gray task started
-[tick 23015] Blur task started
-[tick 23016] Edge task started
-img_edge_process: Images\capture_001.png -> Images\edge_detection_001.png
-Edge Success!
-[tick 23060] Edge task finished
+[tick 23014] Invert task started
+[tick 23015] Gray task started
+[tick 23016] Blur task started
+[tick 23017] Edge task started
 img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
 Gray Success!
-[tick 23064] Gray task finished
+[tick 23071] Gray task finished
+img_edge_process: Images\capture_001.png -> Images\edge_detection_001.png
+Edge Success!
+[tick 23076] Edge task finished
 img_invert_process: Images\capture_001.png -> Images\invert_001.png
 Invert Success!
-[tick 23070] Invert task finished
+[tick 23083] Invert task finished
 img_blur_process: Images\capture_001.png -> Images\blur_001.png
 Blur Success!
-[tick 23073] Blur task finished
+[tick 23089] Blur task finished
 
 ===== Pipeline 2 - frame 25 (tick 24001) =====
 [cam] saved Images\capture_001.png
 Camera Success!
-[tick 24012] Invert task started
-[tick 24013] Gray task started
-[tick 24014] Blur task started
-[tick 24015] Edge task started
+[tick 24011] Invert task started
+[tick 24012] Gray task started
+[tick 24013] Blur task started
+[tick 24014] Edge task started
 img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
 Gray Success!
-[tick 24061] Gray task finished
+[tick 24064] Gray task finished
 img_edge_process: Images\capture_001.png -> Images\edge_detection_001.png
 Edge Success!
-[tick 24074] Edge task finished
-img_invert_process: Images\capture_001.png -> Images\invert_001.png
-Invert Success!
-[tick 24077] Invert task finished
+[tick 24065] Edge task finished
 img_blur_process: Images\capture_001.png -> Images\blur_001.png
 Blur Success!
-[tick 24080] Blur task finished
+[tick 24072] Blur task finished
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
+Invert Success!
+[tick 24075] Invert task finished
 
 ===== Pipeline 2 - frame 26 (tick 25001) =====
 [cam] saved Images\capture_001.png
 Camera Success!
-[tick 25013] Invert task started
-[tick 25014] Gray task started
-[tick 25015] Blur task started
-[tick 25016] Edge task started
-img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
-Gray Success!
-[tick 25062] Gray task finished
+[tick 25010] Invert task started
+[tick 25011] Gray task started
+[tick 25012] Blur task started
+[tick 25013] Edge task started
 img_edge_process: Images\capture_001.png -> Images\edge_detection_001.png
 Edge Success!
-[tick 25063] Edge task finished
+[tick 25065] Edge task finished
+img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
+Gray Success!
+[tick 25070] Gray task finished
 img_invert_process: Images\capture_001.png -> Images\invert_001.png
 Invert Success!
-[tick 25071] Invert task finished
+[tick 25078] Invert task finished
 img_blur_process: Images\capture_001.png -> Images\blur_001.png
 Blur Success!
-[tick 25077] Blur task finished
+[tick 25082] Blur task finished
 
 ===== Pipeline 2 - frame 27 (tick 26001) =====
 [cam] saved Images\capture_001.png
 Camera Success!
-[tick 26012] Invert task started
-[tick 26013] Gray task started
-[tick 26014] Blur task started
-[tick 26015] Edge task started
-img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
-Gray Success!
-[tick 26069] Gray task finished
+[tick 26010] Invert task started
+[tick 26011] Gray task started
+[tick 26012] Blur task started
+[tick 26013] Edge task started
 img_edge_process: Images\capture_001.png -> Images\edge_detection_001.png
 Edge Success!
-[tick 26070] Edge task finished
+[tick 26053] Edge task finished
+img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
+Gray Success!
+[tick 26073] Gray task finished
 img_invert_process: Images\capture_001.png -> Images\invert_001.png
 Invert Success!
-[tick 26074] Invert task finished
+[tick 26077] Invert task finished
 img_blur_process: Images\capture_001.png -> Images\blur_001.png
 Blur Success!
-[tick 26083] Blur task finished
+[tick 26080] Blur task finished
 
 ===== Pipeline 2 - frame 28 (tick 27001) =====
 [cam] saved Images\capture_001.png
 Camera Success!
-[tick 27011] Invert task started
-[tick 27012] Gray task started
-[tick 27013] Blur task started
-[tick 27014] Edge task started
+[tick 27010] Invert task started
+[tick 27011] Gray task started
+[tick 27012] Blur task started
+[tick 27013] Edge task started
 img_edge_process: Images\capture_001.png -> Images\edge_detection_001.png
 Edge Success!
-[tick 27066] Edge task finished
+[tick 27065] Edge task finished
 img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
 Gray Success!
 [tick 27070] Gray task finished
 img_invert_process: Images\capture_001.png -> Images\invert_001.png
 Invert Success!
-[tick 27073] Invert task finished
+[tick 27076] Invert task finished
 img_blur_process: Images\capture_001.png -> Images\blur_001.png
 Blur Success!
-[tick 27077] Blur task finished
+[tick 27078] Blur task finished
 
 ===== Pipeline 2 - frame 29 (tick 28001) =====
 [cam] saved Images\capture_001.png
 Camera Success!
-[tick 28010] Invert task started
-[tick 28011] Gray task started
-[tick 28012] Blur task started
-[tick 28013] Edge task started
-img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
-Gray Success!
-[tick 28059] Gray task finished
+[tick 28011] Invert task started
+[tick 28012] Gray task started
+[tick 28013] Blur task started
+[tick 28014] Edge task started
 img_edge_process: Images\capture_001.png -> Images\edge_detection_001.png
 Edge Success!
-[tick 28064] Edge task finished
-img_invert_process: Images\capture_001.png -> Images\invert_001.png
-Invert Success!
-[tick 28069] Invert task finished
+[tick 28066] Edge task finished
+img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
+Gray Success!
+[tick 28070] Gray task finished
 img_blur_process: Images\capture_001.png -> Images\blur_001.png
 Blur Success!
-[tick 28076] Blur task finished
+[tick 28079] Blur task finished
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
+Invert Success!
+[tick 28081] Invert task finished
 
 ===== Pipeline 2 - frame 30 (tick 29001) =====
 [cam] saved Images\capture_001.png
 Camera Success!
-[tick 29011] Invert task started
-[tick 29012] Gray task started
-[tick 29013] Blur task started
-[tick 29014] Edge task started
-img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
-Gray Success!
-[tick 29056] Gray task finished
-img_invert_process: Images\capture_001.png -> Images\invert_001.png
-Invert Success!
-[tick 29070] Invert task finished
+[tick 29010] Invert task started
+[tick 29011] Gray task started
+[tick 29012] Blur task started
+[tick 29013] Edge task started
 img_edge_process: Images\capture_001.png -> Images\edge_detection_001.png
 Edge Success!
-[tick 29074] Edge task finished
+[tick 29065] Edge task finished
+img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
+Gray Success!
+[tick 29073] Gray task finished
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
+Invert Success!
+[tick 29082] Invert task finished
 img_blur_process: Images\capture_001.png -> Images\blur_001.png
 Blur Success!
-[tick 29078] Blur task finished
+[tick 29088] Blur task finished
 
 ===== Pipeline 2 - frame 31 (tick 30001) =====
 [cam] saved Images\capture_001.png
@@ -609,16 +609,16 @@ Camera Success!
 [tick 30012] Gray task started
 [tick 30013] Blur task started
 [tick 30014] Edge task started
-img_edge_process: Images\capture_001.png -> Images\edge_detection_001.png
-Edge Success!
-[tick 30070] Edge task finished
 img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
 Gray Success!
-[tick 30074] Gray task finished
+[tick 30060] Gray task finished
+img_edge_process: Images\capture_001.png -> Images\edge_detection_001.png
+Edge Success!
+[tick 30071] Edge task finished
 img_invert_process: Images\capture_001.png -> Images\invert_001.png
 Invert Success!
-[tick 30079] Invert task finished
+[tick 30075] Invert task finished
 img_blur_process: Images\capture_001.png -> Images\blur_001.png
 Blur Success!
-[tick 30089] Blur task finished
+[tick 30078] Blur task finished
 

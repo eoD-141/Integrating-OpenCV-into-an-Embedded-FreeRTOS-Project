@@ -204,14 +204,17 @@ int main(void)
         return -1;
     }
 
-    /* The four processing tasks share priority 1; their handles are kept for the Camera task. */
-    xTaskCreate(vInvertTask, "Invert", STACK_SIZE, NULL, 1, &xInvertHandle);
-    xTaskCreate(vGrayTask,   "Gray",   STACK_SIZE, NULL, 1, &xGrayHandle);
-    xTaskCreate(vBlurTask,   "Blur",   STACK_SIZE, NULL, 1, &xBlurHandle);
-    xTaskCreate(vEdgeTask,   "Edge",   STACK_SIZE, NULL, 1, &xEdgeHandle);
-
-    /* The Camera task has the higher priority (2). */
-    xTaskCreate(vCameraTask, "Camera", STACK_SIZE, NULL, 2, NULL);
+    /* The four processing tasks share priority 1; their handles are kept for the Camera task.
+       The Camera task has the higher priority (2). */
+    if (xTaskCreate(vInvertTask, "Invert", STACK_SIZE, NULL, 1, &xInvertHandle) != pdPASS ||
+        xTaskCreate(vGrayTask,   "Gray",   STACK_SIZE, NULL, 1, &xGrayHandle)   != pdPASS ||
+        xTaskCreate(vBlurTask,   "Blur",   STACK_SIZE, NULL, 1, &xBlurHandle)   != pdPASS ||
+        xTaskCreate(vEdgeTask,   "Edge",   STACK_SIZE, NULL, 1, &xEdgeHandle)   != pdPASS ||
+        xTaskCreate(vCameraTask, "Camera", STACK_SIZE, NULL, 2, NULL)           != pdPASS)
+    {
+        printf("Could not create the tasks.\n");
+        return -1;
+    }
 
     printf("Pipeline 2 started.\n");
     vTaskStartScheduler();
