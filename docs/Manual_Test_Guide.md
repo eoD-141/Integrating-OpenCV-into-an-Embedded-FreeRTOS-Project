@@ -15,7 +15,7 @@ Close every app that uses the camera first: Windows Camera, Teams, Zoom, WhatsAp
 
 ## Step 1 – Add OpenCV
 
-1. Copy the course zip's `Embedded_Project\opencv` folder into **both** `Pipeline1_SingleTask\Embedded_Project\` and `Pipeline2_MultiTask\Embedded_Project\`, next to `RTOSDemo.sln`.
+1. Copy the course zip's `Embedded_Project\opencv` folder into **both** `Pipeline1_InOrder\Embedded_Project\` and `Pipeline2_Parallel\Embedded_Project\`, next to `RTOSDemo.sln`.
 2. Check: each `Embedded_Project` folder now has `opencv\build\x64\vc16\bin\opencv_world4120d.dll`. Its `Images` folder is empty (it fills when you run).
 
 ## Step 2 – Check what was changed
@@ -24,7 +24,7 @@ The milestone says to change only `main.c` and never `image_bridge.h/.cpp` (Mile
 
 ```
 $new = "C:\path\to\Updated_Embedded_Project\Embedded_Project"
-$mine = "C:\path\to\repo\Pipeline1_SingleTask\Embedded_Project"
+$mine = "C:\path\to\repo\Pipeline1_InOrder\Embedded_Project"
 Get-ChildItem $new -Recurse -File | ? { $_.FullName -notmatch '\\(opencv|x64|Debug|\.vs)\\' } | % { $rel = $_.FullName.Substring($new.Length); $m = "$mine$rel"; if (-not (Test-Path $m)) { "MISSING $rel" } elseif ((Get-FileHash $_.FullName).Hash -ne (Get-FileHash $m).Hash) { "CHANGED $rel" } }
 ```
 
@@ -34,7 +34,7 @@ Get-ChildItem $new -Recurse -File | ? { $_.FullName -notmatch '\\(opencv|x64|Deb
 
 Do this for Pipeline 1 first, then repeat for Pipeline 2.
 
-1. Double-click `RTOSDemo.sln` in `Pipeline1_SingleTask\Embedded_Project`. If Visual Studio asks to retarget the project, click OK.
+1. Double-click `RTOSDemo.sln` in `Pipeline1_InOrder\Embedded_Project`. If Visual Studio asks to retarget the project, click OK.
 2. In the toolbar, select **Debug** and **x64**.
 3. Right-click **Example011** → Properties (Configuration: Debug, Platform: x64) and check the setup-guide values:
 
@@ -76,7 +76,7 @@ Cycle 1 done in 61 ms
 
 ## Step 5 – Run Pipeline 2
 
-1. Open `RTOSDemo.sln` in `Pipeline2_MultiTask\Embedded_Project`, Debug + x64, Rebuild, then **Ctrl+F5**. Let it run about 60 seconds, window visible.
+1. Open `RTOSDemo.sln` in `Pipeline2_Parallel\Embedded_Project`, Debug + x64, Rebuild, then **Ctrl+F5**. Let it run about 60 seconds, window visible.
 2. Expected console text per frame:
 
 ```
@@ -110,9 +110,9 @@ Camera Success!
 | Only `main.c` changed; `image_bridge.h/.cpp` untouched (Part 1) | Step 2 result |
 | Five callbacks: CameraCallback, InvertCallback, GrayCallback, BlurCallback, EdgeCallback (Part 1) | top of each `main.c` |
 | Each callback calls its bridge function, prints "X Success!" or "X Failed!", returns the result (Part 1) | top of each `main.c` |
-| Pipeline 1: one task, every second, Capture → Invert → Grayscale → Blur → Edge, each step reads the previous output (Part 2) | `vPipelineTask` in Pipeline 1 `main.c`; Step 4 |
+| Pipeline 1: Capture → Invert → Grayscale → Blur → Edge every second, each step reads the previous output (Part 2); one task per callback, run in this order (TA email) | the five tasks and queues in Pipeline 1 `main.c`; Step 4 |
 | File names exactly: capture_001, invert_001, greyscale_001, blur_001, edge_detection_001 (.png) (Part 2 and 3 tables) | `Images` folder |
-| Pipeline 2: five tasks; Camera captures every second, then signals the four processing tasks (Part 3) | `main()` and `vCameraTask` in Pipeline 2 `main.c`; Step 5 |
+| Pipeline 2: five tasks; Camera captures every second, then sends the frame to the four processing tasks through queues (Part 3, TA email) | `main()` and `vCameraTask` in Pipeline 2 `main.c`; Step 5 |
 | Pipeline 2: all four read capture_001.png and work at the same time (Part 3) | Step 5, start/finish order |
 | Submission has the VS project for each pipeline and the report (Submission requirements) | submission ZIP (the report is not in this repository) |
 

@@ -1,5 +1,6 @@
 ﻿#include <windows.h>   /* only for vSimulatorSetup() */
 #include <stdio.h>
+#include <string.h>
 #include "FreeRTOS.h"
 #include "task.h"
 #include "queue.h"
@@ -9,11 +10,12 @@
 /*
  * ENAU501 - Milestone 1 - Pipeline 2: one task per operation
  * Camera task (priority 2): every 1000 ms captures capture_001.png and sends a
- *   task notification to each of the four processing tasks.
- * Invert, Gray, Blur and Edge tasks (priority 1): each waits for its
- *   notification, reads capture_001.png and saves its own output. They share the CPU.
- * A counting semaphore tells the Camera task when all four have finished, so it
- *   never overwrites capture_001.png while a task may still be reading it.
+ *   message (frame number + image path) to the queue of each of the four
+ *   processing tasks.
+ * Invert, Gray, Blur and Edge tasks (priority 1): each waits on its own queue,
+ *   reads the captured image and saves its own output. They share the CPU.
+ * When a task is finished it sends a message back through the "done" queue,
+ *   so the camera never overwrites capture_001.png while a task may still read it.
  */
 
 /* ---------------- Create the Image paths in : Images\\ ---------------- */
@@ -26,14 +28,19 @@
 #define CAMERA_PERIOD_MS   1000
 #define STACK_SIZE         (configMINIMAL_STACK_SIZE * 4)
 
-/* Task handles: the Camera task needs them to notify the processing tasks. */
-TaskHandle_t xInvertHandle;
-TaskHandle_t xGrayHandle;
-TaskHandle_t xBlurHandle;
-TaskHandle_t xEdgeHandle;
+/* The message sent through the queues. */
+typedef struct
+{
+    unsigned long frame;      /* frame number (ID)            */
+    char          path[64];   /* image to read / image saved  */
+} ImageMsg;
 
-/* Counting semaphore: processing tasks -> Camera task, "I am done". */
-SemaphoreHandle_t xDoneSem;
+/* Queues */
+QueueHandle_t xInvertQueue;   /* Camera -> Invert task */
+QueueHandle_t xGrayQueue;     /* Camera -> Gray task   */
+QueueHandle_t xBlurQueue;     /* Camera -> Blur task   */
+QueueHandle_t xEdgeQueue;     /* Camera -> Edge task   */
+QueueHandle_t xDoneQueue;     /* processing tasks -> Camera: "I am done with this frame" */
 
 
 /* ---------------- Develop Callback functions ----------------
@@ -85,6 +92,7 @@ void vCameraTask(void* pvParameters)
     unsigned long frame = 0;
     int jobs = 0;       /* how many processing tasks are working on the last picture */
     int i;
+    ImageMsg msg;
 
     for (;;)
     {
@@ -92,7 +100,7 @@ void vCameraTask(void* pvParameters)
            Normally they finished long ago, so this does not block. */
         for (i = 0; i < jobs; i++)
         {
-            xSemaphoreTake(xDoneSem, portMAX_DELAY);
+            xQueueReceive(xDoneQueue, &msg, portMAX_DELAY);
         }
         jobs = 0;
 
@@ -101,11 +109,13 @@ void vCameraTask(void* pvParameters)
 
         if (CameraCallback(CAPTURE_PATH) == 0)
         {
-            /* Wake the four processing tasks. */
-            xTaskNotifyGive(xInvertHandle);
-            xTaskNotifyGive(xGrayHandle);
-            xTaskNotifyGive(xBlurHandle);
-            xTaskNotifyGive(xEdgeHandle);
+            /* Send the frame number and the captured image's path to all four tasks. */
+            msg.frame = frame;
+            strcpy(msg.path, CAPTURE_PATH);
+            xQueueSend(xInvertQueue, &msg, portMAX_DELAY);
+            xQueueSend(xGrayQueue,   &msg, portMAX_DELAY);
+            xQueueSend(xBlurQueue,   &msg, portMAX_DELAY);
+            xQueueSend(xEdgeQueue,   &msg, portMAX_DELAY);
             jobs = 4;
         }
 
@@ -118,49 +128,57 @@ void vCameraTask(void* pvParameters)
 /* ---------------- Processing tasks ---------------- */
 void vInvertTask(void* pvParameters)
 {
+    ImageMsg msg;
     for (;;)
     {
-        ulTaskNotifyTake(pdTRUE, portMAX_DELAY);            /* wait for the camera */
+        xQueueReceive(xInvertQueue, &msg, portMAX_DELAY);   /* wait for the camera */
         printf("[tick %5lu] Invert task started\n", (unsigned long)xTaskGetTickCount());
-        InvertCallback(CAPTURE_PATH, INVERT_PATH);
+        InvertCallback(msg.path, INVERT_PATH);
         printf("[tick %5lu] Invert task finished\n", (unsigned long)xTaskGetTickCount());
-        xSemaphoreGive(xDoneSem);                           /* tell the camera */
+        strcpy(msg.path, INVERT_PATH);
+        xQueueSend(xDoneQueue, &msg, portMAX_DELAY);       /* tell the camera */
     }
 }
 
 void vGrayTask(void* pvParameters)
 {
+    ImageMsg msg;
     for (;;)
     {
-        ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
+        xQueueReceive(xGrayQueue, &msg, portMAX_DELAY);
         printf("[tick %5lu] Gray task started\n", (unsigned long)xTaskGetTickCount());
-        GrayCallback(CAPTURE_PATH, GREYSCALE_PATH);
+        GrayCallback(msg.path, GREYSCALE_PATH);
         printf("[tick %5lu] Gray task finished\n", (unsigned long)xTaskGetTickCount());
-        xSemaphoreGive(xDoneSem);
+        strcpy(msg.path, GREYSCALE_PATH);
+        xQueueSend(xDoneQueue, &msg, portMAX_DELAY);
     }
 }
 
 void vBlurTask(void* pvParameters)
 {
+    ImageMsg msg;
     for (;;)
     {
-        ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
+        xQueueReceive(xBlurQueue, &msg, portMAX_DELAY);
         printf("[tick %5lu] Blur task started\n", (unsigned long)xTaskGetTickCount());
-        BlurCallback(CAPTURE_PATH, BLUR_PATH);
+        BlurCallback(msg.path, BLUR_PATH);
         printf("[tick %5lu] Blur task finished\n", (unsigned long)xTaskGetTickCount());
-        xSemaphoreGive(xDoneSem);
+        strcpy(msg.path, BLUR_PATH);
+        xQueueSend(xDoneQueue, &msg, portMAX_DELAY);
     }
 }
 
 void vEdgeTask(void* pvParameters)
 {
+    ImageMsg msg;
     for (;;)
     {
-        ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
+        xQueueReceive(xEdgeQueue, &msg, portMAX_DELAY);
         printf("[tick %5lu] Edge task started\n", (unsigned long)xTaskGetTickCount());
-        EdgeCallback(CAPTURE_PATH, EDGE_PATH);
+        EdgeCallback(msg.path, EDGE_PATH);
         printf("[tick %5lu] Edge task finished\n", (unsigned long)xTaskGetTickCount());
-        xSemaphoreGive(xDoneSem);
+        strcpy(msg.path, EDGE_PATH);
+        xQueueSend(xDoneQueue, &msg, portMAX_DELAY);
     }
 }
 
@@ -196,21 +214,26 @@ int main(void)
         return -1;
     }
 
-    /* Counting semaphore: max 4, starts at 0. */
-    xDoneSem = xSemaphoreCreateCounting(4, 0);
-    if (xDoneSem == NULL)
+    /* One queue per processing task (1 message each), and the done queue
+       (up to 4 messages, one from each task). */
+    xInvertQueue = xQueueCreate(1, sizeof(ImageMsg));
+    xGrayQueue   = xQueueCreate(1, sizeof(ImageMsg));
+    xBlurQueue   = xQueueCreate(1, sizeof(ImageMsg));
+    xEdgeQueue   = xQueueCreate(1, sizeof(ImageMsg));
+    xDoneQueue   = xQueueCreate(4, sizeof(ImageMsg));
+    if (xInvertQueue == NULL || xGrayQueue == NULL || xBlurQueue == NULL ||
+        xEdgeQueue == NULL || xDoneQueue == NULL)
     {
-        printf("Could not create the semaphore.\n");
+        printf("Could not create the queues.\n");
         return -1;
     }
 
-    /* The four processing tasks share priority 1; their handles are kept for the Camera task.
-       The Camera task has the higher priority (2). */
-    if (xTaskCreate(vInvertTask, "Invert", STACK_SIZE, NULL, 1, &xInvertHandle) != pdPASS ||
-        xTaskCreate(vGrayTask,   "Gray",   STACK_SIZE, NULL, 1, &xGrayHandle)   != pdPASS ||
-        xTaskCreate(vBlurTask,   "Blur",   STACK_SIZE, NULL, 1, &xBlurHandle)   != pdPASS ||
-        xTaskCreate(vEdgeTask,   "Edge",   STACK_SIZE, NULL, 1, &xEdgeHandle)   != pdPASS ||
-        xTaskCreate(vCameraTask, "Camera", STACK_SIZE, NULL, 2, NULL)           != pdPASS)
+    /* The Camera task has the higher priority (2); the four processing tasks share priority 1. */
+    if (xTaskCreate(vCameraTask, "Camera", STACK_SIZE, NULL, 2, NULL) != pdPASS ||
+        xTaskCreate(vInvertTask, "Invert", STACK_SIZE, NULL, 1, NULL) != pdPASS ||
+        xTaskCreate(vGrayTask,   "Gray",   STACK_SIZE, NULL, 1, NULL) != pdPASS ||
+        xTaskCreate(vBlurTask,   "Blur",   STACK_SIZE, NULL, 1, NULL) != pdPASS ||
+        xTaskCreate(vEdgeTask,   "Edge",   STACK_SIZE, NULL, 1, NULL) != pdPASS)
     {
         printf("Could not create the tasks.\n");
         return -1;
