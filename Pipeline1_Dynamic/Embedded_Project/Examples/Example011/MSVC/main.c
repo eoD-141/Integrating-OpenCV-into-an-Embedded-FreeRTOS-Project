@@ -36,7 +36,7 @@
 #define CAMERA_PERIOD_MS   1000
 #define DEADLINE_MS        100   /* the four steps must finish within 100 ms */
 #define MAX_DELAY_MS       90    /* random Invert delay: 0..90 ms            */
-#define SAFETY_MARGIN_MS   20    /* step times change a little every frame   */
+#define SAFETY_MARGIN_MS   33    /* step times change a little every frame   */
 #define STACK_SIZE         (configMINIMAL_STACK_SIZE * 4)
 
 /* The four processing steps. These numbers index the arrays below. */
@@ -174,6 +174,8 @@ void vFinishFrame(ImageMsg* msg)
     int invertMs  = msg->delayUsedMs + (int)msg->stepTicks[STEP_INVERT];
     int remaining = DEADLINE_MS - invertMs;     /* time left for the other steps */
     int sumOther  = 0;
+
+    if (remaining < 0) remaining = 0;           /* Invert alone used all 100 ms */
 
     for (i = 0; i < NUM_STEPS; i++)
     {
