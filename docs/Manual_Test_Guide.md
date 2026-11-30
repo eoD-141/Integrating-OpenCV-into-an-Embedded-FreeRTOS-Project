@@ -1,15 +1,14 @@
 # ENAU501 Milestone 1 – Manual Test Guide
 
-How to check both pipelines by hand: build both projects, run them with the webcam and tick off the milestone requirements. It takes about 30 minutes.
+How to check both pipelines by hand: build both projects, run them with the webcam and go through the design checklist. It takes about 30 minutes.
 
 ## Before you start
 
 You need:
 
 - A Windows laptop with a webcam, and Visual Studio with "Desktop development with C++".
-- This repository (or the submission ZIP).
+- This repository.
 - The course `Updated_Embedded_Project.zip` (for its `opencv` folder; OpenCV is not in this repository because it is about 900 MB).
-- The milestone PDF open beside you for Step 6.
 
 Close every app that uses the camera first: Windows Camera, Teams, Zoom, WhatsApp, browser tabs with video calls.
 
@@ -20,7 +19,7 @@ Close every app that uses the camera first: Windows Camera, Teams, Zoom, WhatsAp
 
 ## Step 2 – Check what was changed
 
-The milestone says to change only `main.c` and never `image_bridge.h/.cpp` (Milestone PDF, Part 1). To confirm, open PowerShell and run this once per pipeline (set `$new` to where you extracted the course zip, and change the folder name for Pipeline 2). It compares every file with the course zip and should list only `main.c` and `Example011.vcxproj.user`:
+Only `main.c` is changed; the bridge `image_bridge.h/.cpp` is used as provided. To confirm, open PowerShell and run this once per pipeline (set `$new` to where you extracted the course zip, and change the folder name for Pipeline 2). It compares every file with the course zip and should list only `main.c` and `Example011.vcxproj.user`:
 
 ```
 $new = "C:\path\to\Updated_Embedded_Project\Embedded_Project"
@@ -97,24 +96,23 @@ Camera Success!
 
 - [ ] Frame ticks go 1, 1001, 2001, … (the camera runs every 1000 ticks).
 - [ ] Each frame has `Camera Success!` and the four tasks each print `started`, `Success!` and `finished`. No `Failed!`.
-- [ ] The four tasks start in the order Invert, Gray, Blur, Edge, but usually **finish in a different order**. That shows they share the CPU (round-robin time slicing), as the milestone asks ("work at the same time").
+- [ ] The four tasks start in the order Invert, Gray, Blur, Edge, but usually **finish in a different order**. That shows they share the CPU (round-robin time slicing), as intended (they work at the same time).
 - [ ] All four outputs come from the original capture: greyscale = grey version of the **original** photo, blur = blurred **colour** photo (unlike Pipeline 1).
 - [ ] It keeps running for the whole minute. If it stops printing and the images stop updating, note it and see Troubleshooting.
 
 4. Close the console window to stop. Run it 3–4 times to be confident.
 
-## Step 6 – Requirements checklist (milestone PDF)
+## Step 6 – Design checklist
 
-| Requirement (milestone PDF section) | Where to look |
+| Check | Where to look |
 | --- | --- |
-| Only `main.c` changed; `image_bridge.h/.cpp` untouched (Part 1) | Step 2 result |
-| Five callbacks: CameraCallback, InvertCallback, GrayCallback, BlurCallback, EdgeCallback (Part 1) | top of each `main.c` |
-| Each callback calls its bridge function, prints "X Success!" or "X Failed!", returns the result (Part 1) | top of each `main.c` |
-| Pipeline 1: Capture → Invert → Grayscale → Blur → Edge every second, each step reads the previous output (Part 2); one task per callback, run in this order (TA email) | the five tasks and queues in Pipeline 1 `main.c`; Step 4 |
-| File names exactly: capture_001, invert_001, greyscale_001, blur_001, edge_detection_001 (.png) (Part 2 and 3 tables) | `Images` folder |
-| Pipeline 2: five tasks; Camera captures every second, then sends the frame to the four processing tasks through queues (Part 3, TA email) | `main()` and `vCameraTask` in Pipeline 2 `main.c`; Step 5 |
-| Pipeline 2: all four read capture_001.png and work at the same time (Part 3) | Step 5, start/finish order |
-| Submission has the VS project for each pipeline and the report (Submission requirements) | submission ZIP (the report is not in this repository) |
+| Only `main.c` changed; `image_bridge.h/.cpp` untouched | Step 2 result |
+| Five callbacks: CameraCallback, InvertCallback, GrayCallback, BlurCallback, EdgeCallback | top of each `main.c` |
+| Each callback calls its bridge function, prints "X Success!" or "X Failed!", returns the result | top of each `main.c` |
+| Pipeline 1: Capture → Invert → Grayscale → Blur → Edge every second, each step reads the previous output; one task per callback, run in this order | the five tasks and queues in Pipeline 1 `main.c`; Step 4 |
+| File names exactly: capture_001, invert_001, greyscale_001, blur_001, edge_detection_001 (.png) | `Images` folder |
+| Pipeline 2: five tasks; Camera captures every second, then sends the frame to the four processing tasks through queues | `main()` and `vCameraTask` in Pipeline 2 `main.c`; Step 5 |
+| Pipeline 2: all four read capture_001.png and work at the same time | Step 5, start/finish order |
 
 ## Troubleshooting
 

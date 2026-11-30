@@ -1,9 +1,9 @@
-Test runs of the final (submitted) code and of earlier versions - 25/11/2026
+Test runs of the final code and of earlier versions - 25/11/2026
 ===========================================================================
 "Froze" = no new output image for more than 8 s. Console runs: the program ran in its own
 console window, as Visual Studio's Ctrl+F5 does. Webcam input unless stated otherwise.
 
-A) Final submitted code (vSimulatorSetup() included)
+A) Final code (vSimulatorSetup() included)
    Pipeline 2, console window, 60 s each:
      8 stress runs                               0 froze
      1 logged run (run_log_pipeline2_webcam.txt) 0 froze
@@ -25,10 +25,10 @@ B) Effect of vSimulatorSetup() (the 1 ms timer request), Pipeline 2 with task no
 C) Earlier versions (for reference)
      Version with binary semaphores for the wake-up, without vSimulatorSetup():
        17 console runs (60-90 s), 5 froze
-     First submitted version (task notifications, timer fix, one shared task function):
+     First version (task notifications, timer fix, one shared task function):
        27 console runs, 0 froze; 14 redirected-output runs, 13 froze
 
-Why: see pipeline2_freeze_debugger_stacks.txt (captured from the first submitted version, which
+Why: see pipeline2_freeze_debugger_stacks.txt (captured from the first version, which
 uses the same five-task design). The FreeRTOS V8.2.2 Windows simulator port suspends task
 threads at arbitrary points; a task can be suspended while it owns the C runtime console lock,
 or keep running briefly after it yielded.

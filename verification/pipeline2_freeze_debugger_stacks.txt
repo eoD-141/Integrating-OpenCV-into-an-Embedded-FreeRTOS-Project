@@ -1,9 +1,9 @@
 Pipeline 2 freezes caught with cdb (WinDbg), attached non-invasively to the hung process.
-Captured from the FIRST submitted version of Pipeline 2 (same five-task design as the final code).
+Captured from the first version of Pipeline 2 (same five-task design as the final code).
 'Suspend: 2' = thread suspended by the FreeRTOS Windows port (+1 from the debugger).
 'Suspend: 1' = thread was running (only the debugger's suspend).
 
-=== Case A (submitted code, output redirected to a file): deadlock on the C runtime console lock ===
+=== Case A (first version, output redirected to a file): deadlock on the C runtime console lock ===
 The Camera task (highest priority, FreeRTOS thinks it is running) waits inside printf for the
 console lock. The lock belongs to a processing task that the port suspended in the middle of a
 print. Because Camera has the highest priority, FreeRTOS never switches back to the lock owner.
@@ -117,7 +117,7 @@ Handle ae8
     KERNEL32!BaseThreadInitThunk+0x17
     ntdll!RtlUserThreadStart+0x2c
 
-=== Case B (submitted code, output redirected to a file): task kept running after a yield ===
+=== Case B (first version, output redirected to a file): task kept running after a yield ===
 After frame 1 the Camera task should have blocked in vTaskDelayUntil, but its thread kept running
 and is spinning in vListInsert (corrupted kernel list). The four processing-task threads and the
 Idle thread were never started (still at RtlUserThreadStart).
