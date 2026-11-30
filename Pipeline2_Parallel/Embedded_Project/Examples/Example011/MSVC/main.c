@@ -18,7 +18,7 @@
  *   so the camera never overwrites capture_001.png while a task may still read it.
  */
 
-/* ---------------- Create the Image paths in : Images\\ ---------------- */
+/* ---------------- Image paths in : Images\\ ---------------- */
 #define CAPTURE_PATH     "Images\\capture_001.png"
 #define INVERT_PATH      "Images\\invert_001.png"
 #define GREYSCALE_PATH   "Images\\greyscale_001.png"
@@ -43,7 +43,7 @@ QueueHandle_t xEdgeQueue;     /* Camera -> Edge task   */
 QueueHandle_t xDoneQueue;     /* processing tasks -> Camera: "I am done with this frame" */
 
 
-/* ---------------- Develop Callback functions ----------------
+/* ---------------- Callback functions ----------------
  * Each callback does ONE job and returns:
  *   0  = success
  *   <0 = error

@@ -1,5 +1,5 @@
 FreeRTOS tick count printed every 2 s of real time by a diagnostic thread
-(diagnostic build of the first Pipeline 2 version, run with its window hidden; the diagnostic thread is NOT in the submitted code).
+(diagnostic build of the first Pipeline 2 version, run with its window hidden; the diagnostic thread is NOT in the final code).
 
 BEFORE the 1 ms timer request (vKeepOneMillisecondTick() in that version, vSimulatorSetup() in the final code): ~130 ticks per 2 s = ~65 ticks per real second
 DIAG tick=478 pended=0 sched_susp=0 nesting=0 pending=0x0 current=IDLE
