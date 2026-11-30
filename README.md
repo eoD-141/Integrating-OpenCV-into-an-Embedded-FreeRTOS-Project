@@ -1,4 +1,4 @@
-# FreeRTOS Image Processing Pipelines (ENAU501, Milestone 1)
+# FreeRTOS Image Processing Pipelines (ENAU501, Milestones 1 and 2)
 
 This project runs FreeRTOS tasks that capture webcam frames and process them with OpenCV through a C/C++ bridge layer. It uses the FreeRTOS V8.2.2 Windows simulator port and Visual Studio (Debug | x64).
 
@@ -15,6 +15,7 @@ Pipeline1_InOrder/
 │   └── Images/                  # Output images are written here when it runs
 └── logs/                        # Console text of test runs
 Pipeline2_Parallel/              # Same layout, Pipeline 2
+Pipeline1_Dynamic/               # Same layout, Milestone 2 (Pipeline 1 with user order + random delay)
 docs/Manual_Test_Guide.md        # Step-by-step manual test
 verification/                    # Test-run list, tick-rate measurement, debugger stacks
 ```
@@ -50,8 +51,17 @@ Five tasks. The Camera task (priority 2) captures `capture_001.png` every 1000 t
 
 Stack size for every task: `configMINIMAL_STACK_SIZE * 4`.
 
+## Milestone 2: dynamic order and a random Invert delay (`Pipeline1_Dynamic`)
+Pipeline 1 with two additions. Only `main.c` changed, plus `configMAX_PRIORITIES` 5 → 6 in `FreeRTOSConfig.h`.
+
+**Order from the user.** At startup the program asks for the order of the four steps as four numbers, e.g. `2 1 3 4` (1 = inversion, 2 = grayscale, 3 = blurring, 4 = edge detection); invalid input is asked again. The order travels inside the `ImageMsg` in the queues: each step has its own input queue (`xStepQueue[step]`) and, when it finishes, sends the frame to the queue of the next step in the order. Before every frame the Camera task (priority 5) sets the step priorities to follow that frame's order (position 1 = 4 ... position 4 = 1).
+
+**Random delay within 100 ms.** Every frame the Invert task gets a random 0–90 ms delay (`rand() % 91`, seeded in the Camera task because the MSVC `rand()` state is per thread). If the estimated total (previous frame's step times + delay) is over 100 ms, Invert is moved one place earlier at a time (adjacent swaps) and the total is estimated again. Because the steps run one after another, the order does not change the total, so Invert also does its image work first and then cuts its delay to `100 − time used − expected time of the later steps − 20 ms margin`. Each frame prints every step's time (`xTaskGetTickCount()`), its proportional share of the time left, the total and the remaining time.
+
+In 2-minute webcam runs of five orders (`Pipeline1_Dynamic/logs/`), all 308 frames finished within 100 ticks. The Windows simulator is not real-time, so this is a measured result, not a guarantee.
+
 ## Simulator note
-Both `main.c` files call `vSimulatorSetup()` first. It asks Windows to keep the 1 ms timer the FreeRTOS Windows port relies on (Windows 11 can slow it down to save power, which made the pipelines freeze in testing) and turns off stdout buffering. A real microcontroller would not need it. See `verification/` (measured on an earlier version).
+All `main.c` files call `vSimulatorSetup()` first. It asks Windows to keep the 1 ms timer the FreeRTOS Windows port relies on (Windows 11 can slow it down to save power, which made the pipelines freeze in testing) and turns off stdout buffering. A real microcontroller would not need it. See `verification/` (measured on an earlier version).
 
 ## Requirements
 - Windows with a webcam
@@ -67,5 +77,6 @@ Both `main.c` files call `vSimulatorSetup()` first. It asks Windows to keep the 
    - Debugging → Environment: `PATH=$(SolutionDir)opencv\build\x64\vc16\bin;%PATH%` (Merge Environment: Yes)
 3. Close any other app that is using the camera (Camera, Teams, Zoom, browser tabs).
 4. Run Build → Rebuild Solution (a warning from `heap_4.c` is expected), then press **Ctrl+F5** and keep the console window visible.
+5. For `Pipeline1_Dynamic`, type the step order in the console when asked (e.g. `2 1 3 4`) and press Enter.
 
 See `docs/Manual_Test_Guide.md` for what to expect and a requirements checklist.
