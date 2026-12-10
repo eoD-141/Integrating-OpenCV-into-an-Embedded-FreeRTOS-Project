@@ -486,6 +486,22 @@ void vSimulatorSetup(void)
     setvbuf(stdout, NULL, _IONBF, 0);
 }
 
+/* Run the four image steps once before the scheduler starts. The first call
+   of each OpenCV function is slow (it loads libraries and builds tables);
+   without this, cycle 1 took up to 100 ms in our tests. No task exists yet,
+   so no data is shared between tasks here. */
+void vWarmUp(void)
+{
+    printf("Warm-up run of the four steps (not timed):\n");
+    if (CameraCallback(CAPTURE_PATH) == 0)
+    {
+        InvertCallback(CAPTURE_PATH, INVERT_PATH);
+        GrayCallback(CAPTURE_PATH, GREYSCALE_PATH);
+        BlurCallback(CAPTURE_PATH, BLUR_PATH);
+        EdgeCallback(CAPTURE_PATH, EDGE_PATH);
+    }
+}
+
 /* ---------------- main ---------------- */
 
 int main(void)
@@ -505,6 +521,7 @@ int main(void)
         printf("Camera init failed - close other apps that use the camera.\n");
         return -1;
     }
+    vWarmUp();
 
     /* One input queue per step, and the "frame finished" queue; each holds one ImageMsg. */
     for (i = 0; i < NUM_STEPS; i++)

@@ -58,7 +58,9 @@ Pipeline 1 with two additions. Only `main.c` changed, plus `configMAX_PRIORITIES
 
 **Random delay within 100 ms.** Every frame the Invert task gets a random 0–90 ms delay (`rand() % 91`, seeded in the Camera task because the MSVC `rand()` state is per thread). If the estimated total (previous frame's step times + delay) is over 100 ms, Invert is moved one place earlier at a time (adjacent swaps) and the total is estimated again. Because the steps run one after another, the order does not change the total, so Invert also does its image work first and then cuts its delay to `100 − time used − expected time of the later steps − 33 ms margin`. Each frame prints every step's time (`xTaskGetTickCount()`), its proportional share of the time left, the total and the remaining time.
 
-In 2-minute webcam runs of five orders (`Pipeline1_Dynamic/logs/`), all 305 frames finished within 100 ticks. In a 30-minute run, 13 of 910 frames were late, none because of the delay (Windows slowed the whole program down). The Windows simulator is not real-time, so this is a measured result, not a guarantee.
+Before the scheduler starts, `main()` runs the four steps once (`vWarmUp()`), because the first call of each OpenCV function is slow; without it the first frame took up to 100 ticks after a fresh start, with it 49 to 57.
+
+In 2-minute webcam runs of five orders (`Pipeline1_Dynamic/logs/`), all 304 frames finished within 100 ticks (worst 76). In a 30-minute run, 13 of 910 frames were late, none because of the delay (Windows slowed the whole program down). The Windows simulator is not real-time, so this is a measured result, not a guarantee.
 
 ## Simulator note
 All `main.c` files call `vSimulatorSetup()` first. It asks Windows to keep the 1 ms timer the FreeRTOS Windows port relies on (Windows 11 can slow it down to save power, which made the pipelines freeze in testing) and turns off stdout buffering. A real microcontroller would not need it. See `verification/` (measured on an earlier version).

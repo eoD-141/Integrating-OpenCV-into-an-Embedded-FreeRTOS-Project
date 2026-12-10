@@ -5,34 +5,45 @@ Type the order as 4 numbers (example: 2 1 3 4): Order chosen: Gray -> Invert -> 
 DEOIO: Enabled backends(10, sorted by priority): FFMPEG(1000); GSTREAMER(990); INTEL_MFX(980); MSMF(970); MSMF(960); DSH
 OW(950); CV_IMAGES(940); CV_MJPEG(930); UEYE(920); OBSENSOR(910)
 [cam] Camera OPENED: index 0 with CAP_DSHOW
+Warm-up run of the four steps (not timed):
+[cam] saved Images\capture_001.png
+Camera Success!
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
+Invert Success!
+[ INFO:0@2.492] global registry_parallel.impl.hpp:96 cv::parallel::ParallelBackendRegistry::ParallelBackendRegistry core
+(parallel): Enabled backends(3, sorted by priority): ONETBB(1000); TBB(990); OPENMP(980)
+[ INFO:0@2.492] global plugin_loader.impl.hpp:67 cv::plugin::impl::DynamicLib::libraryLoad load E:\Education\Engineering
+\Embedded Systems Project\Milestone2\Pipeline1_Dynamic\Embedded_Project\opencv\build\x64\vc16\bin\opencv_core_parallel_o
+netbb4120_64d.dll => FAILED
+[ INFO:0@2.494] global plugin_loader.impl.hpp:67 cv::plugin::impl::DynamicLib::libraryLoad load opencv_core_parallel_one
+tbb4120_64d.dll => FAILED
+[ INFO:0@2.494] global plugin_loader.impl.hpp:67 cv::plugin::impl::DynamicLib::libraryLoad load E:\Education\Engineering
+\Embedded Systems Project\Milestone2\Pipeline1_Dynamic\Embedded_Project\opencv\build\x64\vc16\bin\opencv_core_parallel_t
+bb4120_64d.dll => FAILED
+[ INFO:0@2.496] global plugin_loader.impl.hpp:67 cv::plugin::impl::DynamicLib::libraryLoad load opencv_core_parallel_tbb
+4120_64d.dll => FAILED
+[ INFO:0@2.496] global plugin_loader.impl.hpp:67 cv::plugin::impl::DynamicLib::libraryLoad load E:\Education\Engineering
+\Embedded Systems Project\Milestone2\Pipeline1_Dynamic\Embedded_Project\opencv\build\x64\vc16\bin\opencv_core_parallel_o
+penmp4120_64d.dll => FAILED
+[ INFO:0@2.498] global plugin_loader.impl.hpp:67 cv::plugin::impl::DynamicLib::libraryLoad load opencv_core_parallel_ope
+nmp4120_64d.dll => FAILED
+img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
+Gray Success!
+img_blur_process: Images\capture_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\capture_001.png -> Images\edge_detection_001.png
+Edge Success!
 Pipeline 1 (Milestone 2) started.
 
 ===== Pipeline 1 - cycle 1 (tick 1) =====
-Delay 77 ms, expected total 157 ms with order: Gray -> Invert -> Blur -> Edge
-Swap 1: expected total 157 ms with order: Invert -> Gray -> Blur -> Edge
+Delay 71 ms, expected total 151 ms with order: Gray -> Invert -> Blur -> Edge
+Swap 1: expected total 151 ms with order: Invert -> Gray -> Blur -> Edge
 Still over 100 ms: the Invert task will shorten its delay.
 [cam] saved Images\capture_001.png
 Camera Success!
 img_invert_process: Images\capture_001.png -> Images\invert_001.png
 Invert Success!
-Invert delay cut from 77 ms to 0 ms to keep the deadline
-[ INFO:1@2.555] global registry_parallel.impl.hpp:96 cv::parallel::ParallelBackendRegistry::ParallelBackendRegistry core
-(parallel): Enabled backends(3, sorted by priority): ONETBB(1000); TBB(990); OPENMP(980)
-[ INFO:1@2.556] global plugin_loader.impl.hpp:67 cv::plugin::impl::DynamicLib::libraryLoad load E:\Education\Engineering
-\Embedded Systems Project\Milestone2\Pipeline1_Dynamic\Embedded_Project\opencv\build\x64\vc16\bin\opencv_core_parallel_o
-netbb4120_64d.dll => FAILED
-[ INFO:1@2.559] global plugin_loader.impl.hpp:67 cv::plugin::impl::DynamicLib::libraryLoad load opencv_core_parallel_one
-tbb4120_64d.dll => FAILED
-[ INFO:1@2.559] global plugin_loader.impl.hpp:67 cv::plugin::impl::DynamicLib::libraryLoad load E:\Education\Engineering
-\Embedded Systems Project\Milestone2\Pipeline1_Dynamic\Embedded_Project\opencv\build\x64\vc16\bin\opencv_core_parallel_t
-bb4120_64d.dll => FAILED
-[ INFO:1@2.561] global plugin_loader.impl.hpp:67 cv::plugin::impl::DynamicLib::libraryLoad load opencv_core_parallel_tbb
-4120_64d.dll => FAILED
-[ INFO:1@2.561] global plugin_loader.impl.hpp:67 cv::plugin::impl::DynamicLib::libraryLoad load E:\Education\Engineering
-\Embedded Systems Project\Milestone2\Pipeline1_Dynamic\Embedded_Project\opencv\build\x64\vc16\bin\opencv_core_parallel_o
-penmp4120_64d.dll => FAILED
-[ INFO:1@2.562] global plugin_loader.impl.hpp:67 cv::plugin::impl::DynamicLib::libraryLoad load opencv_core_parallel_ope
-nmp4120_64d.dll => FAILED
+Invert delay cut from 71 ms to 0 ms to keep the deadline
 img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
 Gray Success!
 img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
@@ -40,45 +51,43 @@ Blur Success!
 img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
 Edge Success!
 --- Cycle 1 timing (ms) --- order: Invert -> Gray -> Blur -> Edge
-Invert delay: random 77 ms, used 0 ms (0.000 s), swaps: 1
-  1. Invert  18 ms (work 18 + delay 0)
-  2. Gray    17 ms (share of the time left: 27 ms)
-  3. Blur    14 ms (share of the time left: 27 ms)
-  4. Edge    10 ms (share of the time left: 27 ms)
-Total pipeline: 59 ms, remaining: 41 ms -> deadline met
+Invert delay: random 71 ms, used 0 ms (0.000 s), swaps: 1
+  1. Invert  16 ms (work 16 + delay 0)
+  2. Gray    12 ms (share of the time left: 28 ms)
+  3. Blur    11 ms (share of the time left: 28 ms)
+  4. Edge    10 ms (share of the time left: 28 ms)
+Total pipeline: 49 ms, remaining: 51 ms -> deadline met
 
 ===== Pipeline 1 - cycle 2 (tick 1001) =====
-Delay 88 ms, expected total 147 ms with order: Gray -> Invert -> Blur -> Edge
-Swap 1: expected total 147 ms with order: Invert -> Gray -> Blur -> Edge
-Still over 100 ms: the Invert task will shorten its delay.
+Delay 29 ms, expected total 78 ms with order: Gray -> Invert -> Blur -> Edge
 [cam] saved Images\capture_001.png
 Camera Success!
-img_invert_process: Images\capture_001.png -> Images\invert_001.png
-Invert Success!
-Invert delay cut from 88 ms to 6 ms to keep the deadline
-img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
+img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
 Gray Success!
-img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
+img_invert_process: Images\greyscale_001.png -> Images\invert_001.png
+Invert Success!
+Invert delay cut from 29 ms to 21 ms to keep the deadline
+img_blur_process: Images\invert_001.png -> Images\blur_001.png
 Blur Success!
 img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
 Edge Success!
---- Cycle 2 timing (ms) --- order: Invert -> Gray -> Blur -> Edge
-Invert delay: random 88 ms, used 6 ms (0.006 s), swaps: 1
-  1. Invert  26 ms (work 20 + delay 6)
-  2. Gray    14 ms (share of the time left: 30 ms)
-  3. Blur    13 ms (share of the time left: 25 ms)
-  4. Edge    11 ms (share of the time left: 18 ms)
-Total pipeline: 65 ms, remaining: 35 ms -> deadline met
+--- Cycle 2 timing (ms) --- order: Gray -> Invert -> Blur -> Edge
+Invert delay: random 29 ms, used 21 ms (0.021 s), swaps: 0
+  1. Gray    14 ms (share of the time left: 24 ms)
+  2. Invert  32 ms (work 11 + delay 21)
+  3. Blur    15 ms (share of the time left: 22 ms)
+  4. Edge    10 ms (share of the time left: 20 ms)
+Total pipeline: 72 ms, remaining: 28 ms -> deadline met
 
 ===== Pipeline 1 - cycle 3 (tick 2001) =====
-Delay 48 ms, expected total 106 ms with order: Gray -> Invert -> Blur -> Edge
-Swap 1: expected total 106 ms with order: Invert -> Gray -> Blur -> Edge
+Delay 76 ms, expected total 126 ms with order: Gray -> Invert -> Blur -> Edge
+Swap 1: expected total 126 ms with order: Invert -> Gray -> Blur -> Edge
 Still over 100 ms: the Invert task will shorten its delay.
 [cam] saved Images\capture_001.png
 Camera Success!
 img_invert_process: Images\capture_001.png -> Images\invert_001.png
 Invert Success!
-Invert delay cut from 48 ms to 14 ms to keep the deadline
+Invert delay cut from 76 ms to 13 ms to keep the deadline
 img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
 Gray Success!
 img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
@@ -86,123 +95,37 @@ Blur Success!
 img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
 Edge Success!
 --- Cycle 3 timing (ms) --- order: Invert -> Gray -> Blur -> Edge
-Invert delay: random 48 ms, used 14 ms (0.014 s), swaps: 1
-  1. Invert  29 ms (work 15 + delay 14)
-  2. Gray    12 ms (share of the time left: 26 ms)
-  3. Blur    14 ms (share of the time left: 24 ms)
-  4. Edge    11 ms (share of the time left: 20 ms)
-Total pipeline: 67 ms, remaining: 33 ms -> deadline met
+Invert delay: random 76 ms, used 13 ms (0.013 s), swaps: 1
+  1. Invert  28 ms (work 15 + delay 13)
+  2. Gray    11 ms (share of the time left: 25 ms)
+  3. Blur    12 ms (share of the time left: 27 ms)
+  4. Edge    10 ms (share of the time left: 18 ms)
+Total pipeline: 62 ms, remaining: 38 ms -> deadline met
 
 ===== Pipeline 1 - cycle 4 (tick 3001) =====
-Delay 25 ms, expected total 77 ms with order: Gray -> Invert -> Blur -> Edge
+Delay 55 ms, expected total 103 ms with order: Gray -> Invert -> Blur -> Edge
+Swap 1: expected total 103 ms with order: Invert -> Gray -> Blur -> Edge
+Still over 100 ms: the Invert task will shorten its delay.
 [cam] saved Images\capture_001.png
 Camera Success!
-img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
-Gray Success!
-img_invert_process: Images\greyscale_001.png -> Images\invert_001.png
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
 Invert Success!
-Invert delay cut from 25 ms to 16 ms to keep the deadline
-img_blur_process: Images\invert_001.png -> Images\blur_001.png
+Invert delay cut from 55 ms to 17 ms to keep the deadline
+img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
+Gray Success!
+img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
 Blur Success!
 img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
 Edge Success!
---- Cycle 4 timing (ms) --- order: Gray -> Invert -> Blur -> Edge
-Invert delay: random 25 ms, used 16 ms (0.016 s), swaps: 0
-  1. Gray    14 ms (share of the time left: 23 ms)
-  2. Invert  28 ms (work 12 + delay 16)
-  3. Blur    16 ms (share of the time left: 27 ms)
-  4. Edge    13 ms (share of the time left: 21 ms)
-Total pipeline: 72 ms, remaining: 28 ms -> deadline met
+--- Cycle 4 timing (ms) --- order: Invert -> Gray -> Blur -> Edge
+Invert delay: random 55 ms, used 17 ms (0.017 s), swaps: 1
+  1. Invert  34 ms (work 17 + delay 17)
+  2. Gray    12 ms (share of the time left: 22 ms)
+  3. Blur    12 ms (share of the time left: 24 ms)
+  4. Edge    10 ms (share of the time left: 20 ms)
+Total pipeline: 68 ms, remaining: 32 ms -> deadline met
 
 ===== Pipeline 1 - cycle 5 (tick 4001) =====
-Delay 38 ms, expected total 93 ms with order: Gray -> Invert -> Blur -> Edge
-[cam] saved Images\capture_001.png
-Camera Success!
-img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
-Gray Success!
-img_invert_process: Images\greyscale_001.png -> Images\invert_001.png
-Invert Success!
-Invert delay cut from 38 ms to 10 ms to keep the deadline
-img_blur_process: Images\invert_001.png -> Images\blur_001.png
-Blur Success!
-img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
-Edge Success!
---- Cycle 5 timing (ms) --- order: Gray -> Invert -> Blur -> Edge
-Invert delay: random 38 ms, used 10 ms (0.010 s), swaps: 0
-  1. Gray    15 ms (share of the time left: 25 ms)
-  2. Invert  23 ms (work 13 + delay 10)
-  3. Blur    20 ms (share of the time left: 28 ms)
-  4. Edge    12 ms (share of the time left: 23 ms)
-Total pipeline: 70 ms, remaining: 30 ms -> deadline met
-
-===== Pipeline 1 - cycle 6 (tick 5001) =====
-Delay 68 ms, expected total 128 ms with order: Gray -> Invert -> Blur -> Edge
-Swap 1: expected total 128 ms with order: Invert -> Gray -> Blur -> Edge
-Still over 100 ms: the Invert task will shorten its delay.
-[cam] saved Images\capture_001.png
-Camera Success!
-img_invert_process: Images\capture_001.png -> Images\invert_001.png
-Invert Success!
-Invert delay cut from 68 ms to 3 ms to keep the deadline
-img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
-Gray Success!
-img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
-Blur Success!
-img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
-Edge Success!
---- Cycle 6 timing (ms) --- order: Invert -> Gray -> Blur -> Edge
-Invert delay: random 68 ms, used 3 ms (0.003 s), swaps: 1
-  1. Invert  20 ms (work 17 + delay 3)
-  2. Gray    12 ms (share of the time left: 25 ms)
-  3. Blur    12 ms (share of the time left: 34 ms)
-  4. Edge    11 ms (share of the time left: 20 ms)
-Total pipeline: 55 ms, remaining: 45 ms -> deadline met
-
-===== Pipeline 1 - cycle 7 (tick 6001) =====
-Delay 24 ms, expected total 76 ms with order: Gray -> Invert -> Blur -> Edge
-[cam] saved Images\capture_001.png
-Camera Success!
-img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
-Gray Success!
-img_invert_process: Images\greyscale_001.png -> Images\invert_001.png
-Invert Success!
-Invert delay cut from 24 ms to 19 ms to keep the deadline
-img_blur_process: Images\invert_001.png -> Images\blur_001.png
-Blur Success!
-img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
-Edge Success!
---- Cycle 7 timing (ms) --- order: Gray -> Invert -> Blur -> Edge
-Invert delay: random 24 ms, used 19 ms (0.019 s), swaps: 0
-  1. Gray    13 ms (share of the time left: 23 ms)
-  2. Invert  31 ms (work 12 + delay 19)
-  3. Blur    18 ms (share of the time left: 23 ms)
-  4. Edge    11 ms (share of the time left: 21 ms)
-Total pipeline: 74 ms, remaining: 26 ms -> deadline met
-
-===== Pipeline 1 - cycle 8 (tick 7001) =====
-Delay 47 ms, expected total 101 ms with order: Gray -> Invert -> Blur -> Edge
-Swap 1: expected total 101 ms with order: Invert -> Gray -> Blur -> Edge
-Still over 100 ms: the Invert task will shorten its delay.
-[cam] saved Images\capture_001.png
-Camera Success!
-img_invert_process: Images\capture_001.png -> Images\invert_001.png
-Invert Success!
-Invert delay cut from 47 ms to 9 ms to keep the deadline
-img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
-Gray Success!
-img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
-Blur Success!
-img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
-Edge Success!
---- Cycle 8 timing (ms) --- order: Invert -> Gray -> Blur -> Edge
-Invert delay: random 47 ms, used 9 ms (0.009 s), swaps: 1
-  1. Invert  25 ms (work 16 + delay 9)
-  2. Gray    12 ms (share of the time left: 23 ms)
-  3. Blur    12 ms (share of the time left: 32 ms)
-  4. Edge    11 ms (share of the time left: 19 ms)
-Total pipeline: 61 ms, remaining: 39 ms -> deadline met
-
-===== Pipeline 1 - cycle 9 (tick 8001) =====
 Delay 81 ms, expected total 132 ms with order: Gray -> Invert -> Blur -> Edge
 Swap 1: expected total 132 ms with order: Invert -> Gray -> Blur -> Edge
 Still over 100 ms: the Invert task will shorten its delay.
@@ -210,7 +133,96 @@ Still over 100 ms: the Invert task will shorten its delay.
 Camera Success!
 img_invert_process: Images\capture_001.png -> Images\invert_001.png
 Invert Success!
-Invert delay cut from 81 ms to 15 ms to keep the deadline
+Invert delay cut from 81 ms to 17 ms to keep the deadline
+img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
+Gray Success!
+img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+--- Cycle 5 timing (ms) --- order: Invert -> Gray -> Blur -> Edge
+Invert delay: random 81 ms, used 17 ms (0.017 s), swaps: 1
+  1. Invert  33 ms (work 16 + delay 17)
+  2. Gray    11 ms (share of the time left: 23 ms)
+  3. Blur    14 ms (share of the time left: 23 ms)
+  4. Edge     9 ms (share of the time left: 19 ms)
+Total pipeline: 67 ms, remaining: 33 ms -> deadline met
+
+===== Pipeline 1 - cycle 6 (tick 5001) =====
+Delay 61 ms, expected total 111 ms with order: Gray -> Invert -> Blur -> Edge
+Swap 1: expected total 111 ms with order: Invert -> Gray -> Blur -> Edge
+Still over 100 ms: the Invert task will shorten its delay.
+[cam] saved Images\capture_001.png
+Camera Success!
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
+Invert Success!
+Invert delay cut from 61 ms to 18 ms to keep the deadline
+img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
+Gray Success!
+img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+--- Cycle 6 timing (ms) --- order: Invert -> Gray -> Blur -> Edge
+Invert delay: random 61 ms, used 18 ms (0.018 s), swaps: 1
+  1. Invert  33 ms (work 15 + delay 18)
+  2. Gray    11 ms (share of the time left: 21 ms)
+  3. Blur    15 ms (share of the time left: 27 ms)
+  4. Edge    10 ms (share of the time left: 17 ms)
+Total pipeline: 69 ms, remaining: 31 ms -> deadline met
+
+===== Pipeline 1 - cycle 7 (tick 6001) =====
+Delay 15 ms, expected total 66 ms with order: Gray -> Invert -> Blur -> Edge
+[cam] saved Images\capture_001.png
+Camera Success!
+img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
+Gray Success!
+img_invert_process: Images\greyscale_001.png -> Images\invert_001.png
+Invert Success!
+img_blur_process: Images\invert_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+--- Cycle 7 timing (ms) --- order: Gray -> Invert -> Blur -> Edge
+Invert delay: random 15 ms, used 15 ms (0.015 s), swaps: 0
+  1. Gray    13 ms (share of the time left: 22 ms)
+  2. Invert  26 ms (work 11 + delay 15)
+  3. Blur    16 ms (share of the time left: 30 ms)
+  4. Edge     9 ms (share of the time left: 20 ms)
+Total pipeline: 64 ms, remaining: 36 ms -> deadline met
+
+===== Pipeline 1 - cycle 8 (tick 7001) =====
+Delay 56 ms, expected total 105 ms with order: Gray -> Invert -> Blur -> Edge
+Swap 1: expected total 105 ms with order: Invert -> Gray -> Blur -> Edge
+Still over 100 ms: the Invert task will shorten its delay.
+[cam] saved Images\capture_001.png
+Camera Success!
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
+Invert Success!
+Invert delay cut from 56 ms to 13 ms to keep the deadline
+img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
+Gray Success!
+img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+--- Cycle 8 timing (ms) --- order: Invert -> Gray -> Blur -> Edge
+Invert delay: random 56 ms, used 13 ms (0.013 s), swaps: 1
+  1. Invert  29 ms (work 16 + delay 13)
+  2. Gray    11 ms (share of the time left: 24 ms)
+  3. Blur    11 ms (share of the time left: 29 ms)
+  4. Edge     9 ms (share of the time left: 16 ms)
+Total pipeline: 61 ms, remaining: 39 ms -> deadline met
+
+===== Pipeline 1 - cycle 9 (tick 8001) =====
+Delay 74 ms, expected total 121 ms with order: Gray -> Invert -> Blur -> Edge
+Swap 1: expected total 121 ms with order: Invert -> Gray -> Blur -> Edge
+Still over 100 ms: the Invert task will shorten its delay.
+[cam] saved Images\capture_001.png
+Camera Success!
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
+Invert Success!
+Invert delay cut from 74 ms to 21 ms to keep the deadline
 img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
 Gray Success!
 img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
@@ -218,43 +230,43 @@ Blur Success!
 img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
 Edge Success!
 --- Cycle 9 timing (ms) --- order: Invert -> Gray -> Blur -> Edge
-Invert delay: random 81 ms, used 15 ms (0.015 s), swaps: 1
-  1. Invert  32 ms (work 17 + delay 15)
-  2. Gray    12 ms (share of the time left: 23 ms)
-  3. Blur    12 ms (share of the time left: 23 ms)
-  4. Edge    11 ms (share of the time left: 21 ms)
-Total pipeline: 68 ms, remaining: 32 ms -> deadline met
+Invert delay: random 74 ms, used 21 ms (0.021 s), swaps: 1
+  1. Invert  36 ms (work 15 + delay 21)
+  2. Gray    11 ms (share of the time left: 22 ms)
+  3. Blur    12 ms (share of the time left: 22 ms)
+  4. Edge     9 ms (share of the time left: 18 ms)
+Total pipeline: 69 ms, remaining: 31 ms -> deadline met
 
 ===== Pipeline 1 - cycle 10 (tick 9001) =====
-Delay 27 ms, expected total 79 ms with order: Gray -> Invert -> Blur -> Edge
+Delay 42 ms, expected total 89 ms with order: Gray -> Invert -> Blur -> Edge
 [cam] saved Images\capture_001.png
 Camera Success!
 img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
 Gray Success!
 img_invert_process: Images\greyscale_001.png -> Images\invert_001.png
 Invert Success!
-Invert delay cut from 27 ms to 19 ms to keep the deadline
+Invert delay cut from 42 ms to 23 ms to keep the deadline
 img_blur_process: Images\invert_001.png -> Images\blur_001.png
 Blur Success!
 img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
 Edge Success!
 --- Cycle 10 timing (ms) --- order: Gray -> Invert -> Blur -> Edge
-Invert delay: random 27 ms, used 19 ms (0.019 s), swaps: 0
-  1. Gray    14 ms (share of the time left: 24 ms)
-  2. Invert  30 ms (work 11 + delay 19)
-  3. Blur    17 ms (share of the time left: 24 ms)
-  4. Edge    10 ms (share of the time left: 22 ms)
-Total pipeline: 72 ms, remaining: 28 ms -> deadline met
+Invert delay: random 42 ms, used 23 ms (0.023 s), swaps: 0
+  1. Gray    13 ms (share of the time left: 23 ms)
+  2. Invert  33 ms (work 10 + delay 23)
+  3. Blur    17 ms (share of the time left: 25 ms)
+  4. Edge    11 ms (share of the time left: 18 ms)
+Total pipeline: 75 ms, remaining: 25 ms -> deadline met
 
 ===== Pipeline 1 - cycle 11 (tick 10001) =====
-Delay 65 ms, expected total 117 ms with order: Gray -> Invert -> Blur -> Edge
-Swap 1: expected total 117 ms with order: Invert -> Gray -> Blur -> Edge
+Delay 63 ms, expected total 114 ms with order: Gray -> Invert -> Blur -> Edge
+Swap 1: expected total 114 ms with order: Invert -> Gray -> Blur -> Edge
 Still over 100 ms: the Invert task will shorten its delay.
 [cam] saved Images\capture_001.png
 Camera Success!
 img_invert_process: Images\capture_001.png -> Images\invert_001.png
 Invert Success!
-Invert delay cut from 65 ms to 6 ms to keep the deadline
+Invert delay cut from 63 ms to 12 ms to keep the deadline
 img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
 Gray Success!
 img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
@@ -262,165 +274,103 @@ Blur Success!
 img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
 Edge Success!
 --- Cycle 11 timing (ms) --- order: Invert -> Gray -> Blur -> Edge
-Invert delay: random 65 ms, used 6 ms (0.006 s), swaps: 1
-  1. Invert  26 ms (work 20 + delay 6)
-  2. Gray    13 ms (share of the time left: 25 ms)
-  3. Blur    13 ms (share of the time left: 30 ms)
-  4. Edge    11 ms (share of the time left: 18 ms)
-Total pipeline: 65 ms, remaining: 35 ms -> deadline met
+Invert delay: random 63 ms, used 12 ms (0.012 s), swaps: 1
+  1. Invert  26 ms (work 14 + delay 12)
+  2. Gray    10 ms (share of the time left: 23 ms)
+  3. Blur    17 ms (share of the time left: 30 ms)
+  4. Edge    14 ms (share of the time left: 19 ms)
+Total pipeline: 68 ms, remaining: 32 ms -> deadline met
 
 ===== Pipeline 1 - cycle 12 (tick 11001) =====
-Delay 35 ms, expected total 92 ms with order: Gray -> Invert -> Blur -> Edge
-[cam] saved Images\capture_001.png
-Camera Success!
-img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
-Gray Success!
-img_invert_process: Images\greyscale_001.png -> Images\invert_001.png
-Invert Success!
-Invert delay cut from 35 ms to 16 ms to keep the deadline
-img_blur_process: Images\invert_001.png -> Images\blur_001.png
-Blur Success!
-img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
-Edge Success!
---- Cycle 12 timing (ms) --- order: Gray -> Invert -> Blur -> Edge
-Invert delay: random 35 ms, used 16 ms (0.016 s), swaps: 0
-  1. Gray    14 ms (share of the time left: 24 ms)
-  2. Invert  29 ms (work 13 + delay 16)
-  3. Blur    16 ms (share of the time left: 24 ms)
-  4. Edge    12 ms (share of the time left: 21 ms)
-Total pipeline: 73 ms, remaining: 27 ms -> deadline met
-
-===== Pipeline 1 - cycle 13 (tick 12001) =====
-Delay 23 ms, expected total 78 ms with order: Gray -> Invert -> Blur -> Edge
-[cam] saved Images\capture_001.png
-Camera Success!
-img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
-Gray Success!
-img_invert_process: Images\greyscale_001.png -> Images\invert_001.png
-Invert Success!
-Invert delay cut from 23 ms to 13 ms to keep the deadline
-img_blur_process: Images\invert_001.png -> Images\blur_001.png
-Blur Success!
-img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
-Edge Success!
---- Cycle 13 timing (ms) --- order: Gray -> Invert -> Blur -> Edge
-Invert delay: random 23 ms, used 13 ms (0.013 s), swaps: 0
-  1. Gray    13 ms (share of the time left: 24 ms)
-  2. Invert  26 ms (work 13 + delay 13)
-  3. Blur    19 ms (share of the time left: 28 ms)
-  4. Edge    12 ms (share of the time left: 21 ms)
-Total pipeline: 70 ms, remaining: 30 ms -> deadline met
-
-===== Pipeline 1 - cycle 14 (tick 13001) =====
-Delay 15 ms, expected total 72 ms with order: Gray -> Invert -> Blur -> Edge
-[cam] saved Images\capture_001.png
-Camera Success!
-img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
-Gray Success!
-img_invert_process: Images\greyscale_001.png -> Images\invert_001.png
-Invert Success!
-Invert delay cut from 15 ms to 12 ms to keep the deadline
-img_blur_process: Images\invert_001.png -> Images\blur_001.png
-Blur Success!
-img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
-Edge Success!
---- Cycle 14 timing (ms) --- order: Gray -> Invert -> Blur -> Edge
-Invert delay: random 15 ms, used 12 ms (0.012 s), swaps: 0
-  1. Gray    13 ms (share of the time left: 22 ms)
-  2. Invert  23 ms (work 11 + delay 12)
-  3. Blur    17 ms (share of the time left: 33 ms)
-  4. Edge     9 ms (share of the time left: 21 ms)
-Total pipeline: 63 ms, remaining: 37 ms -> deadline met
-
-===== Pipeline 1 - cycle 15 (tick 14001) =====
-Delay 25 ms, expected total 75 ms with order: Gray -> Invert -> Blur -> Edge
-[cam] saved Images\capture_001.png
-Camera Success!
-img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
-Gray Success!
-img_invert_process: Images\greyscale_001.png -> Images\invert_001.png
-Invert Success!
-Invert delay cut from 25 ms to 18 ms to keep the deadline
-img_blur_process: Images\invert_001.png -> Images\blur_001.png
-Blur Success!
-img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
-Edge Success!
---- Cycle 15 timing (ms) --- order: Gray -> Invert -> Blur -> Edge
-Invert delay: random 25 ms, used 18 ms (0.018 s), swaps: 0
-  1. Gray    12 ms (share of the time left: 23 ms)
-  2. Invert  29 ms (work 11 + delay 18)
-  3. Blur    19 ms (share of the time left: 30 ms)
-  4. Edge    11 ms (share of the time left: 16 ms)
-Total pipeline: 71 ms, remaining: 29 ms -> deadline met
-
-===== Pipeline 1 - cycle 16 (tick 15001) =====
-Delay 28 ms, expected total 81 ms with order: Gray -> Invert -> Blur -> Edge
-[cam] saved Images\capture_001.png
-Camera Success!
-img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
-Gray Success!
-img_invert_process: Images\greyscale_001.png -> Images\invert_001.png
-Invert Success!
-Invert delay cut from 28 ms to 11 ms to keep the deadline
-img_blur_process: Images\invert_001.png -> Images\blur_001.png
-Blur Success!
-img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
-Edge Success!
---- Cycle 16 timing (ms) --- order: Gray -> Invert -> Blur -> Edge
-Invert delay: random 28 ms, used 11 ms (0.011 s), swaps: 0
-  1. Gray    13 ms (share of the time left: 21 ms)
-  2. Invert  24 ms (work 13 + delay 11)
-  3. Blur    16 ms (share of the time left: 34 ms)
-  4. Edge    10 ms (share of the time left: 19 ms)
-Total pipeline: 65 ms, remaining: 35 ms -> deadline met
-
-===== Pipeline 1 - cycle 17 (tick 16001) =====
-Delay 40 ms, expected total 92 ms with order: Gray -> Invert -> Blur -> Edge
-[cam] saved Images\capture_001.png
-Camera Success!
-img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
-Gray Success!
-img_invert_process: Images\greyscale_001.png -> Images\invert_001.png
-Invert Success!
-Invert delay cut from 40 ms to 16 ms to keep the deadline
-img_blur_process: Images\invert_001.png -> Images\blur_001.png
-Blur Success!
-img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
-Edge Success!
---- Cycle 17 timing (ms) --- order: Gray -> Invert -> Blur -> Edge
-Invert delay: random 40 ms, used 16 ms (0.016 s), swaps: 0
-  1. Gray    13 ms (share of the time left: 24 ms)
-  2. Invert  28 ms (work 12 + delay 16)
-  3. Blur    19 ms (share of the time left: 29 ms)
-  4. Edge    12 ms (share of the time left: 18 ms)
-Total pipeline: 73 ms, remaining: 27 ms -> deadline met
-
-===== Pipeline 1 - cycle 18 (tick 17001) =====
-Delay 77 ms, expected total 133 ms with order: Gray -> Invert -> Blur -> Edge
-Swap 1: expected total 133 ms with order: Invert -> Gray -> Blur -> Edge
+Delay 84 ms, expected total 139 ms with order: Gray -> Invert -> Blur -> Edge
+Swap 1: expected total 139 ms with order: Invert -> Gray -> Blur -> Edge
 Still over 100 ms: the Invert task will shorten its delay.
 [cam] saved Images\capture_001.png
 Camera Success!
 img_invert_process: Images\capture_001.png -> Images\invert_001.png
 Invert Success!
-Invert delay cut from 77 ms to 7 ms to keep the deadline
+Invert delay cut from 84 ms to 10 ms to keep the deadline
 img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
 Gray Success!
 img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
 Blur Success!
 img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
 Edge Success!
---- Cycle 18 timing (ms) --- order: Invert -> Gray -> Blur -> Edge
-Invert delay: random 77 ms, used 7 ms (0.007 s), swaps: 1
-  1. Invert  23 ms (work 16 + delay 7)
-  2. Gray    12 ms (share of the time left: 22 ms)
-  3. Blur    13 ms (share of the time left: 33 ms)
-  4. Edge    10 ms (share of the time left: 21 ms)
-Total pipeline: 59 ms, remaining: 41 ms -> deadline met
+--- Cycle 12 timing (ms) --- order: Invert -> Gray -> Blur -> Edge
+Invert delay: random 84 ms, used 10 ms (0.010 s), swaps: 1
+  1. Invert  26 ms (work 16 + delay 10)
+  2. Gray    11 ms (share of the time left: 18 ms)
+  3. Blur    13 ms (share of the time left: 30 ms)
+  4. Edge    11 ms (share of the time left: 25 ms)
+Total pipeline: 61 ms, remaining: 39 ms -> deadline met
 
-===== Pipeline 1 - cycle 19 (tick 18001) =====
-Delay 83 ms, expected total 134 ms with order: Gray -> Invert -> Blur -> Edge
-Swap 1: expected total 134 ms with order: Invert -> Gray -> Blur -> Edge
+===== Pipeline 1 - cycle 13 (tick 12001) =====
+Delay 51 ms, expected total 102 ms with order: Gray -> Invert -> Blur -> Edge
+Swap 1: expected total 102 ms with order: Invert -> Gray -> Blur -> Edge
+Still over 100 ms: the Invert task will shorten its delay.
+[cam] saved Images\capture_001.png
+Camera Success!
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
+Invert Success!
+Invert delay cut from 51 ms to 15 ms to keep the deadline
+img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
+Gray Success!
+img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+--- Cycle 13 timing (ms) --- order: Invert -> Gray -> Blur -> Edge
+Invert delay: random 51 ms, used 15 ms (0.015 s), swaps: 1
+  1. Invert  32 ms (work 17 + delay 15)
+  2. Gray    11 ms (share of the time left: 21 ms)
+  3. Blur    12 ms (share of the time left: 25 ms)
+  4. Edge     9 ms (share of the time left: 21 ms)
+Total pipeline: 64 ms, remaining: 36 ms -> deadline met
+
+===== Pipeline 1 - cycle 14 (tick 13001) =====
+Delay 17 ms, expected total 66 ms with order: Gray -> Invert -> Blur -> Edge
+[cam] saved Images\capture_001.png
+Camera Success!
+img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
+Gray Success!
+img_invert_process: Images\greyscale_001.png -> Images\invert_001.png
+Invert Success!
+img_blur_process: Images\invert_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+--- Cycle 14 timing (ms) --- order: Gray -> Invert -> Blur -> Edge
+Invert delay: random 17 ms, used 17 ms (0.017 s), swaps: 0
+  1. Gray    12 ms (share of the time left: 25 ms)
+  2. Invert  27 ms (work 10 + delay 17)
+  3. Blur    16 ms (share of the time left: 27 ms)
+  4. Edge    10 ms (share of the time left: 20 ms)
+Total pipeline: 65 ms, remaining: 35 ms -> deadline met
+
+===== Pipeline 1 - cycle 15 (tick 14001) =====
+Delay 32 ms, expected total 80 ms with order: Gray -> Invert -> Blur -> Edge
+[cam] saved Images\capture_001.png
+Camera Success!
+img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
+Gray Success!
+img_invert_process: Images\greyscale_001.png -> Images\invert_001.png
+Invert Success!
+Invert delay cut from 32 ms to 18 ms to keep the deadline
+img_blur_process: Images\invert_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+--- Cycle 15 timing (ms) --- order: Gray -> Invert -> Blur -> Edge
+Invert delay: random 32 ms, used 18 ms (0.018 s), swaps: 0
+  1. Gray    11 ms (share of the time left: 22 ms)
+  2. Invert  30 ms (work 12 + delay 18)
+  3. Blur    15 ms (share of the time left: 29 ms)
+  4. Edge     9 ms (share of the time left: 18 ms)
+Total pipeline: 66 ms, remaining: 34 ms -> deadline met
+
+===== Pipeline 1 - cycle 16 (tick 15001) =====
+Delay 83 ms, expected total 130 ms with order: Gray -> Invert -> Blur -> Edge
+Swap 1: expected total 130 ms with order: Invert -> Gray -> Blur -> Edge
 Still over 100 ms: the Invert task will shorten its delay.
 [cam] saved Images\capture_001.png
 Camera Success!
@@ -433,170 +383,61 @@ img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
 Blur Success!
 img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
 Edge Success!
---- Cycle 19 timing (ms) --- order: Invert -> Gray -> Blur -> Edge
+--- Cycle 16 timing (ms) --- order: Invert -> Gray -> Blur -> Edge
 Invert delay: random 83 ms, used 16 ms (0.016 s), swaps: 1
   1. Invert  32 ms (work 16 + delay 16)
-  2. Gray    13 ms (share of the time left: 23 ms)
-  3. Blur    13 ms (share of the time left: 25 ms)
-  4. Edge    13 ms (share of the time left: 19 ms)
-Total pipeline: 71 ms, remaining: 29 ms -> deadline met
-
-===== Pipeline 1 - cycle 20 (tick 19001) =====
-Delay 84 ms, expected total 139 ms with order: Gray -> Invert -> Blur -> Edge
-Swap 1: expected total 139 ms with order: Invert -> Gray -> Blur -> Edge
-Still over 100 ms: the Invert task will shorten its delay.
-[cam] saved Images\capture_001.png
-Camera Success!
-img_invert_process: Images\capture_001.png -> Images\invert_001.png
-Invert Success!
-Invert delay cut from 84 ms to 11 ms to keep the deadline
-img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
-Gray Success!
-img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
-Blur Success!
-img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
-Edge Success!
---- Cycle 20 timing (ms) --- order: Invert -> Gray -> Blur -> Edge
-Invert delay: random 84 ms, used 11 ms (0.011 s), swaps: 1
-  1. Invert  28 ms (work 17 + delay 11)
-  2. Gray    13 ms (share of the time left: 24 ms)
-  3. Blur    13 ms (share of the time left: 24 ms)
-  4. Edge    12 ms (share of the time left: 24 ms)
-Total pipeline: 66 ms, remaining: 34 ms -> deadline met
-
-===== Pipeline 1 - cycle 21 (tick 20001) =====
-Delay 90 ms, expected total 145 ms with order: Gray -> Invert -> Blur -> Edge
-Swap 1: expected total 145 ms with order: Invert -> Gray -> Blur -> Edge
-Still over 100 ms: the Invert task will shorten its delay.
-[cam] saved Images\capture_001.png
-Camera Success!
-img_invert_process: Images\capture_001.png -> Images\invert_001.png
-Invert Success!
-Invert delay cut from 90 ms to 12 ms to keep the deadline
-img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
-Gray Success!
-img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
-Blur Success!
-img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
-Edge Success!
---- Cycle 21 timing (ms) --- order: Invert -> Gray -> Blur -> Edge
-Invert delay: random 90 ms, used 12 ms (0.012 s), swaps: 1
-  1. Invert  29 ms (work 17 + delay 12)
-  2. Gray    12 ms (share of the time left: 24 ms)
-  3. Blur    13 ms (share of the time left: 24 ms)
-  4. Edge    10 ms (share of the time left: 22 ms)
-Total pipeline: 65 ms, remaining: 35 ms -> deadline met
-
-===== Pipeline 1 - cycle 22 (tick 21001) =====
-Delay 63 ms, expected total 115 ms with order: Gray -> Invert -> Blur -> Edge
-Swap 1: expected total 115 ms with order: Invert -> Gray -> Blur -> Edge
-Still over 100 ms: the Invert task will shorten its delay.
-[cam] saved Images\capture_001.png
-Camera Success!
-img_invert_process: Images\capture_001.png -> Images\invert_001.png
-Invert Success!
-Invert delay cut from 63 ms to 15 ms to keep the deadline
-img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
-Gray Success!
-img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
-Blur Success!
-img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
-Edge Success!
---- Cycle 22 timing (ms) --- order: Invert -> Gray -> Blur -> Edge
-Invert delay: random 63 ms, used 15 ms (0.015 s), swaps: 1
-  1. Invert  32 ms (work 17 + delay 15)
-  2. Gray    11 ms (share of the time left: 23 ms)
-  3. Blur    14 ms (share of the time left: 25 ms)
-  4. Edge    11 ms (share of the time left: 19 ms)
-Total pipeline: 68 ms, remaining: 32 ms -> deadline met
-
-===== Pipeline 1 - cycle 23 (tick 22001) =====
-Delay 3 ms, expected total 56 ms with order: Gray -> Invert -> Blur -> Edge
-[cam] saved Images\capture_001.png
-Camera Success!
-img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
-Gray Success!
-img_invert_process: Images\greyscale_001.png -> Images\invert_001.png
-Invert Success!
-img_blur_process: Images\invert_001.png -> Images\blur_001.png
-Blur Success!
-img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
-Edge Success!
---- Cycle 23 timing (ms) --- order: Gray -> Invert -> Blur -> Edge
-Invert delay: random 3 ms, used 3 ms (0.003 s), swaps: 0
-  1. Gray    13 ms (share of the time left: 26 ms)
-  2. Invert  14 ms (work 11 + delay 3)
-  3. Blur    17 ms (share of the time left: 33 ms)
-  4. Edge    10 ms (share of the time left: 26 ms)
-Total pipeline: 55 ms, remaining: 45 ms -> deadline met
-
-===== Pipeline 1 - cycle 24 (tick 23001) =====
-Delay 15 ms, expected total 66 ms with order: Gray -> Invert -> Blur -> Edge
-[cam] saved Images\capture_001.png
-Camera Success!
-img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
-Gray Success!
-img_invert_process: Images\greyscale_001.png -> Images\invert_001.png
-Invert Success!
-img_blur_process: Images\invert_001.png -> Images\blur_001.png
-Blur Success!
-img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
-Edge Success!
---- Cycle 24 timing (ms) --- order: Gray -> Invert -> Blur -> Edge
-Invert delay: random 15 ms, used 15 ms (0.015 s), swaps: 0
-  1. Gray    11 ms (share of the time left: 23 ms)
-  2. Invert  29 ms (work 14 + delay 15)
-  3. Blur    17 ms (share of the time left: 30 ms)
+  2. Gray    10 ms (share of the time left: 21 ms)
+  3. Blur    10 ms (share of the time left: 29 ms)
   4. Edge    10 ms (share of the time left: 17 ms)
-Total pipeline: 67 ms, remaining: 33 ms -> deadline met
+Total pipeline: 62 ms, remaining: 38 ms -> deadline met
 
-===== Pipeline 1 - cycle 25 (tick 24001) =====
-Delay 57 ms, expected total 109 ms with order: Gray -> Invert -> Blur -> Edge
-Swap 1: expected total 109 ms with order: Invert -> Gray -> Blur -> Edge
+===== Pipeline 1 - cycle 17 (tick 16001) =====
+Delay 67 ms, expected total 113 ms with order: Gray -> Invert -> Blur -> Edge
+Swap 1: expected total 113 ms with order: Invert -> Gray -> Blur -> Edge
 Still over 100 ms: the Invert task will shorten its delay.
 [cam] saved Images\capture_001.png
 Camera Success!
 img_invert_process: Images\capture_001.png -> Images\invert_001.png
 Invert Success!
-Invert delay cut from 57 ms to 0 ms to keep the deadline
+Invert delay cut from 67 ms to 20 ms to keep the deadline
 img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
 Gray Success!
 img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
 Blur Success!
 img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
 Edge Success!
---- Cycle 25 timing (ms) --- order: Invert -> Gray -> Blur -> Edge
-Invert delay: random 57 ms, used 0 ms (0.000 s), swaps: 1
-  1. Invert  34 ms (work 34 + delay 0)
-  2. Gray    13 ms (share of the time left: 19 ms)
-  3. Blur    13 ms (share of the time left: 29 ms)
-  4. Edge    11 ms (share of the time left: 17 ms)
+--- Cycle 17 timing (ms) --- order: Invert -> Gray -> Blur -> Edge
+Invert delay: random 67 ms, used 20 ms (0.020 s), swaps: 1
+  1. Invert  37 ms (work 17 + delay 20)
+  2. Gray    11 ms (share of the time left: 21 ms)
+  3. Blur    13 ms (share of the time left: 21 ms)
+  4. Edge    11 ms (share of the time left: 21 ms)
 Total pipeline: 72 ms, remaining: 28 ms -> deadline met
 
-===== Pipeline 1 - cycle 26 (tick 25001) =====
-Delay 45 ms, expected total 116 ms with order: Gray -> Invert -> Blur -> Edge
-Swap 1: expected total 116 ms with order: Invert -> Gray -> Blur -> Edge
+===== Pipeline 1 - cycle 18 (tick 17001) =====
+Delay 68 ms, expected total 120 ms with order: Gray -> Invert -> Blur -> Edge
+Swap 1: expected total 120 ms with order: Invert -> Gray -> Blur -> Edge
 Still over 100 ms: the Invert task will shorten its delay.
 [cam] saved Images\capture_001.png
 Camera Success!
 img_invert_process: Images\capture_001.png -> Images\invert_001.png
 Invert Success!
-Invert delay cut from 45 ms to 15 ms to keep the deadline
+Invert delay cut from 68 ms to 15 ms to keep the deadline
 img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
 Gray Success!
 img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
 Blur Success!
 img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
 Edge Success!
---- Cycle 26 timing (ms) --- order: Invert -> Gray -> Blur -> Edge
-Invert delay: random 45 ms, used 15 ms (0.015 s), swaps: 1
-  1. Invert  30 ms (work 15 + delay 15)
-  2. Gray    11 ms (share of the time left: 24 ms)
-  3. Blur    12 ms (share of the time left: 24 ms)
-  4. Edge    10 ms (share of the time left: 20 ms)
-Total pipeline: 65 ms, remaining: 35 ms -> deadline met
+--- Cycle 18 timing (ms) --- order: Invert -> Gray -> Blur -> Edge
+Invert delay: random 68 ms, used 15 ms (0.015 s), swaps: 1
+  1. Invert  32 ms (work 17 + delay 15)
+  2. Gray    10 ms (share of the time left: 21 ms)
+  3. Blur    11 ms (share of the time left: 25 ms)
+  4. Edge    10 ms (share of the time left: 21 ms)
+Total pipeline: 63 ms, remaining: 37 ms -> deadline met
 
-===== Pipeline 1 - cycle 27 (tick 26001) =====
+===== Pipeline 1 - cycle 19 (tick 18001) =====
 Delay 30 ms, expected total 78 ms with order: Gray -> Invert -> Blur -> Edge
 [cam] saved Images\capture_001.png
 Camera Success!
@@ -604,93 +445,266 @@ img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
 Gray Success!
 img_invert_process: Images\greyscale_001.png -> Images\invert_001.png
 Invert Success!
-Invert delay cut from 30 ms to 19 ms to keep the deadline
+Invert delay cut from 30 ms to 21 ms to keep the deadline
 img_blur_process: Images\invert_001.png -> Images\blur_001.png
 Blur Success!
 img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
 Edge Success!
---- Cycle 27 timing (ms) --- order: Gray -> Invert -> Blur -> Edge
-Invert delay: random 30 ms, used 19 ms (0.019 s), swaps: 0
-  1. Gray    13 ms (share of the time left: 22 ms)
-  2. Invert  32 ms (work 13 + delay 19)
-  3. Blur    17 ms (share of the time left: 24 ms)
-  4. Edge    11 ms (share of the time left: 20 ms)
-Total pipeline: 73 ms, remaining: 27 ms -> deadline met
+--- Cycle 19 timing (ms) --- order: Gray -> Invert -> Blur -> Edge
+Invert delay: random 30 ms, used 21 ms (0.021 s), swaps: 0
+  1. Gray    12 ms (share of the time left: 21 ms)
+  2. Invert  34 ms (work 13 + delay 21)
+  3. Blur    15 ms (share of the time left: 23 ms)
+  4. Edge    11 ms (share of the time left: 21 ms)
+Total pipeline: 72 ms, remaining: 28 ms -> deadline met
 
-===== Pipeline 1 - cycle 28 (tick 27001) =====
-Delay 64 ms, expected total 118 ms with order: Gray -> Invert -> Blur -> Edge
-Swap 1: expected total 118 ms with order: Invert -> Gray -> Blur -> Edge
+===== Pipeline 1 - cycle 20 (tick 19001) =====
+Delay 10 ms, expected total 61 ms with order: Gray -> Invert -> Blur -> Edge
+[cam] saved Images\capture_001.png
+Camera Success!
+img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
+Gray Success!
+img_invert_process: Images\greyscale_001.png -> Images\invert_001.png
+Invert Success!
+img_blur_process: Images\invert_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+--- Cycle 20 timing (ms) --- order: Gray -> Invert -> Blur -> Edge
+Invert delay: random 10 ms, used 10 ms (0.010 s), swaps: 0
+  1. Gray    11 ms (share of the time left: 25 ms)
+  2. Invert  20 ms (work 10 + delay 10)
+  3. Blur    16 ms (share of the time left: 31 ms)
+  4. Edge     9 ms (share of the time left: 23 ms)
+Total pipeline: 57 ms, remaining: 43 ms -> deadline met
+
+===== Pipeline 1 - cycle 21 (tick 20001) =====
+Delay 9 ms, expected total 55 ms with order: Gray -> Invert -> Blur -> Edge
+[cam] saved Images\capture_001.png
+Camera Success!
+img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
+Gray Success!
+img_invert_process: Images\greyscale_001.png -> Images\invert_001.png
+Invert Success!
+img_blur_process: Images\invert_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+--- Cycle 21 timing (ms) --- order: Gray -> Invert -> Blur -> Edge
+Invert delay: random 9 ms, used 9 ms (0.009 s), swaps: 0
+  1. Gray    14 ms (share of the time left: 24 ms)
+  2. Invert  21 ms (work 12 + delay 9)
+  3. Blur    20 ms (share of the time left: 35 ms)
+  4. Edge    10 ms (share of the time left: 19 ms)
+Total pipeline: 65 ms, remaining: 35 ms -> deadline met
+
+===== Pipeline 1 - cycle 22 (tick 21001) =====
+Delay 43 ms, expected total 99 ms with order: Gray -> Invert -> Blur -> Edge
+[cam] saved Images\capture_001.png
+Camera Success!
+img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
+Gray Success!
+img_invert_process: Images\greyscale_001.png -> Images\invert_001.png
+Invert Success!
+Invert delay cut from 43 ms to 15 ms to keep the deadline
+img_blur_process: Images\invert_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+--- Cycle 22 timing (ms) --- order: Gray -> Invert -> Blur -> Edge
+Invert delay: random 43 ms, used 15 ms (0.015 s), swaps: 0
+  1. Gray    11 ms (share of the time left: 23 ms)
+  2. Invert  26 ms (work 11 + delay 15)
+  3. Blur    16 ms (share of the time left: 33 ms)
+  4. Edge     9 ms (share of the time left: 16 ms)
+Total pipeline: 63 ms, remaining: 37 ms -> deadline met
+
+===== Pipeline 1 - cycle 23 (tick 22001) =====
+Delay 75 ms, expected total 122 ms with order: Gray -> Invert -> Blur -> Edge
+Swap 1: expected total 122 ms with order: Invert -> Gray -> Blur -> Edge
 Still over 100 ms: the Invert task will shorten its delay.
 [cam] saved Images\capture_001.png
 Camera Success!
 img_invert_process: Images\capture_001.png -> Images\invert_001.png
 Invert Success!
-Invert delay cut from 64 ms to 9 ms to keep the deadline
+Invert delay cut from 75 ms to 15 ms to keep the deadline
 img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
 Gray Success!
 img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
 Blur Success!
 img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
 Edge Success!
---- Cycle 28 timing (ms) --- order: Invert -> Gray -> Blur -> Edge
-Invert delay: random 64 ms, used 9 ms (0.009 s), swaps: 1
-  1. Invert  26 ms (work 17 + delay 9)
-  2. Gray    13 ms (share of the time left: 23 ms)
-  3. Blur    16 ms (share of the time left: 30 ms)
-  4. Edge    10 ms (share of the time left: 19 ms)
-Total pipeline: 65 ms, remaining: 35 ms -> deadline met
+--- Cycle 23 timing (ms) --- order: Invert -> Gray -> Blur -> Edge
+Invert delay: random 75 ms, used 15 ms (0.015 s), swaps: 1
+  1. Invert  31 ms (work 16 + delay 15)
+  2. Gray    13 ms (share of the time left: 21 ms)
+  3. Blur    13 ms (share of the time left: 30 ms)
+  4. Edge     9 ms (share of the time left: 17 ms)
+Total pipeline: 67 ms, remaining: 33 ms -> deadline met
 
-===== Pipeline 1 - cycle 29 (tick 28001) =====
-Delay 31 ms, expected total 87 ms with order: Gray -> Invert -> Blur -> Edge
+===== Pipeline 1 - cycle 24 (tick 23001) =====
+Delay 78 ms, expected total 129 ms with order: Gray -> Invert -> Blur -> Edge
+Swap 1: expected total 129 ms with order: Invert -> Gray -> Blur -> Edge
+Still over 100 ms: the Invert task will shorten its delay.
+[cam] saved Images\capture_001.png
+Camera Success!
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
+Invert Success!
+Invert delay cut from 78 ms to 16 ms to keep the deadline
+img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
+Gray Success!
+img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+--- Cycle 24 timing (ms) --- order: Invert -> Gray -> Blur -> Edge
+Invert delay: random 78 ms, used 16 ms (0.016 s), swaps: 1
+  1. Invert  32 ms (work 16 + delay 16)
+  2. Gray    12 ms (share of the time left: 25 ms)
+  3. Blur    12 ms (share of the time left: 25 ms)
+  4. Edge    11 ms (share of the time left: 17 ms)
+Total pipeline: 68 ms, remaining: 32 ms -> deadline met
+
+===== Pipeline 1 - cycle 25 (tick 24001) =====
+Delay 62 ms, expected total 113 ms with order: Gray -> Invert -> Blur -> Edge
+Swap 1: expected total 113 ms with order: Invert -> Gray -> Blur -> Edge
+Still over 100 ms: the Invert task will shorten its delay.
+[cam] saved Images\capture_001.png
+Camera Success!
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
+Invert Success!
+Invert delay cut from 62 ms to 17 ms to keep the deadline
+img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
+Gray Success!
+img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+--- Cycle 25 timing (ms) --- order: Invert -> Gray -> Blur -> Edge
+Invert delay: random 62 ms, used 17 ms (0.017 s), swaps: 1
+  1. Invert  32 ms (work 15 + delay 17)
+  2. Gray    11 ms (share of the time left: 23 ms)
+  3. Blur    13 ms (share of the time left: 23 ms)
+  4. Edge     9 ms (share of the time left: 21 ms)
+Total pipeline: 66 ms, remaining: 34 ms -> deadline met
+
+===== Pipeline 1 - cycle 26 (tick 25001) =====
+Delay 66 ms, expected total 114 ms with order: Gray -> Invert -> Blur -> Edge
+Swap 1: expected total 114 ms with order: Invert -> Gray -> Blur -> Edge
+Still over 100 ms: the Invert task will shorten its delay.
+[cam] saved Images\capture_001.png
+Camera Success!
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
+Invert Success!
+Invert delay cut from 66 ms to 18 ms to keep the deadline
+img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
+Gray Success!
+img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+--- Cycle 26 timing (ms) --- order: Invert -> Gray -> Blur -> Edge
+Invert delay: random 66 ms, used 18 ms (0.018 s), swaps: 1
+  1. Invert  34 ms (work 16 + delay 18)
+  2. Gray    12 ms (share of the time left: 22 ms)
+  3. Blur    14 ms (share of the time left: 26 ms)
+  4. Edge    11 ms (share of the time left: 18 ms)
+Total pipeline: 72 ms, remaining: 28 ms -> deadline met
+
+===== Pipeline 1 - cycle 27 (tick 26001) =====
+Delay 77 ms, expected total 130 ms with order: Gray -> Invert -> Blur -> Edge
+Swap 1: expected total 130 ms with order: Invert -> Gray -> Blur -> Edge
+Still over 100 ms: the Invert task will shorten its delay.
+[cam] saved Images\capture_001.png
+Camera Success!
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
+Invert Success!
+Invert delay cut from 77 ms to 16 ms to keep the deadline
+img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
+Gray Success!
+img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+--- Cycle 27 timing (ms) --- order: Invert -> Gray -> Blur -> Edge
+Invert delay: random 77 ms, used 16 ms (0.016 s), swaps: 1
+  1. Invert  30 ms (work 14 + delay 16)
+  2. Gray    11 ms (share of the time left: 22 ms)
+  3. Blur    12 ms (share of the time left: 26 ms)
+  4. Edge    10 ms (share of the time left: 20 ms)
+Total pipeline: 64 ms, remaining: 36 ms -> deadline met
+
+===== Pipeline 1 - cycle 28 (tick 27001) =====
+Delay 47 ms, expected total 94 ms with order: Gray -> Invert -> Blur -> Edge
 [cam] saved Images\capture_001.png
 Camera Success!
 img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
 Gray Success!
 img_invert_process: Images\greyscale_001.png -> Images\invert_001.png
 Invert Success!
-Invert delay cut from 31 ms to 14 ms to keep the deadline
+Invert delay cut from 47 ms to 22 ms to keep the deadline
+img_blur_process: Images\invert_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+--- Cycle 28 timing (ms) --- order: Gray -> Invert -> Blur -> Edge
+Invert delay: random 47 ms, used 22 ms (0.022 s), swaps: 0
+  1. Gray    12 ms (share of the time left: 22 ms)
+  2. Invert  33 ms (work 11 + delay 22)
+  3. Blur    15 ms (share of the time left: 24 ms)
+  4. Edge     9 ms (share of the time left: 20 ms)
+Total pipeline: 70 ms, remaining: 30 ms -> deadline met
+
+===== Pipeline 1 - cycle 29 (tick 28001) =====
+Delay 6 ms, expected total 53 ms with order: Gray -> Invert -> Blur -> Edge
+[cam] saved Images\capture_001.png
+Camera Success!
+img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
+Gray Success!
+img_invert_process: Images\greyscale_001.png -> Images\invert_001.png
+Invert Success!
 img_blur_process: Images\invert_001.png -> Images\blur_001.png
 Blur Success!
 img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
 Edge Success!
 --- Cycle 29 timing (ms) --- order: Gray -> Invert -> Blur -> Edge
-Invert delay: random 31 ms, used 14 ms (0.014 s), swaps: 0
-  1. Gray    13 ms (share of the time left: 24 ms)
-  2. Invert  28 ms (work 14 + delay 14)
-  3. Blur    17 ms (share of the time left: 29 ms)
-  4. Edge    14 ms (share of the time left: 18 ms)
-Total pipeline: 72 ms, remaining: 28 ms -> deadline met
+Invert delay: random 6 ms, used 6 ms (0.006 s), swaps: 0
+  1. Gray    12 ms (share of the time left: 28 ms)
+  2. Invert  16 ms (work 10 + delay 6)
+  3. Blur    15 ms (share of the time left: 35 ms)
+  4. Edge    10 ms (share of the time left: 21 ms)
+Total pipeline: 53 ms, remaining: 47 ms -> deadline met
 
 ===== Pipeline 1 - cycle 30 (tick 29001) =====
-Delay 24 ms, expected total 82 ms with order: Gray -> Invert -> Blur -> Edge
+Delay 40 ms, expected total 87 ms with order: Gray -> Invert -> Blur -> Edge
 [cam] saved Images\capture_001.png
 Camera Success!
 img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
 Gray Success!
 img_invert_process: Images\greyscale_001.png -> Images\invert_001.png
 Invert Success!
-Invert delay cut from 24 ms to 11 ms to keep the deadline
+Invert delay cut from 40 ms to 19 ms to keep the deadline
 img_blur_process: Images\invert_001.png -> Images\blur_001.png
 Blur Success!
 img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
 Edge Success!
 --- Cycle 30 timing (ms) --- order: Gray -> Invert -> Blur -> Edge
-Invert delay: random 24 ms, used 11 ms (0.011 s), swaps: 0
-  1. Gray    14 ms (share of the time left: 23 ms)
-  2. Invert  22 ms (work 11 + delay 11)
-  3. Blur    17 ms (share of the time left: 30 ms)
-  4. Edge    13 ms (share of the time left: 24 ms)
-Total pipeline: 68 ms, remaining: 32 ms -> deadline met
+Invert delay: random 40 ms, used 19 ms (0.019 s), swaps: 0
+  1. Gray    11 ms (share of the time left: 22 ms)
+  2. Invert  31 ms (work 12 + delay 19)
+  3. Blur    17 ms (share of the time left: 27 ms)
+  4. Edge    10 ms (share of the time left: 18 ms)
+Total pipeline: 69 ms, remaining: 31 ms -> deadline met
 
 ===== Pipeline 1 - cycle 31 (tick 30001) =====
-Delay 77 ms, expected total 132 ms with order: Gray -> Invert -> Blur -> Edge
+Delay 82 ms, expected total 132 ms with order: Gray -> Invert -> Blur -> Edge
 Swap 1: expected total 132 ms with order: Invert -> Gray -> Blur -> Edge
 Still over 100 ms: the Invert task will shorten its delay.
 [cam] saved Images\capture_001.png
 Camera Success!
 img_invert_process: Images\capture_001.png -> Images\invert_001.png
 Invert Success!
-Invert delay cut from 77 ms to 6 ms to keep the deadline
+Invert delay cut from 82 ms to 12 ms to keep the deadline
 img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
 Gray Success!
 img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
@@ -698,43 +712,45 @@ Blur Success!
 img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
 Edge Success!
 --- Cycle 31 timing (ms) --- order: Invert -> Gray -> Blur -> Edge
-Invert delay: random 77 ms, used 6 ms (0.006 s), swaps: 1
-  1. Invert  23 ms (work 17 + delay 6)
-  2. Gray    12 ms (share of the time left: 24 ms)
-  3. Blur    15 ms (share of the time left: 29 ms)
-  4. Edge    13 ms (share of the time left: 22 ms)
-Total pipeline: 64 ms, remaining: 36 ms -> deadline met
+Invert delay: random 82 ms, used 12 ms (0.012 s), swaps: 1
+  1. Invert  29 ms (work 17 + delay 12)
+  2. Gray    11 ms (share of the time left: 20 ms)
+  3. Blur    13 ms (share of the time left: 31 ms)
+  4. Edge    10 ms (share of the time left: 18 ms)
+Total pipeline: 63 ms, remaining: 37 ms -> deadline met
 
 ===== Pipeline 1 - cycle 32 (tick 31001) =====
-Delay 16 ms, expected total 73 ms with order: Gray -> Invert -> Blur -> Edge
-[cam] saved Images\capture_001.png
-Camera Success!
-img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
-Gray Success!
-img_invert_process: Images\greyscale_001.png -> Images\invert_001.png
-Invert Success!
-Invert delay cut from 16 ms to 11 ms to keep the deadline
-img_blur_process: Images\invert_001.png -> Images\blur_001.png
-Blur Success!
-img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
-Edge Success!
---- Cycle 32 timing (ms) --- order: Gray -> Invert -> Blur -> Edge
-Invert delay: random 16 ms, used 11 ms (0.011 s), swaps: 0
-  1. Gray    16 ms (share of the time left: 23 ms)
-  2. Invert  23 ms (work 12 + delay 11)
-  3. Blur    19 ms (share of the time left: 28 ms)
-  4. Edge    11 ms (share of the time left: 25 ms)
-Total pipeline: 69 ms, remaining: 31 ms -> deadline met
-
-===== Pipeline 1 - cycle 33 (tick 32001) =====
-Delay 56 ms, expected total 114 ms with order: Gray -> Invert -> Blur -> Edge
-Swap 1: expected total 114 ms with order: Invert -> Gray -> Blur -> Edge
+Delay 51 ms, expected total 102 ms with order: Gray -> Invert -> Blur -> Edge
+Swap 1: expected total 102 ms with order: Invert -> Gray -> Blur -> Edge
 Still over 100 ms: the Invert task will shorten its delay.
 [cam] saved Images\capture_001.png
 Camera Success!
 img_invert_process: Images\capture_001.png -> Images\invert_001.png
 Invert Success!
-Invert delay cut from 56 ms to 5 ms to keep the deadline
+Invert delay cut from 51 ms to 17 ms to keep the deadline
+img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
+Gray Success!
+img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+--- Cycle 32 timing (ms) --- order: Invert -> Gray -> Blur -> Edge
+Invert delay: random 51 ms, used 17 ms (0.017 s), swaps: 1
+  1. Invert  33 ms (work 16 + delay 17)
+  2. Gray    11 ms (share of the time left: 21 ms)
+  3. Blur    11 ms (share of the time left: 25 ms)
+  4. Edge     9 ms (share of the time left: 19 ms)
+Total pipeline: 65 ms, remaining: 35 ms -> deadline met
+
+===== Pipeline 1 - cycle 33 (tick 32001) =====
+Delay 78 ms, expected total 125 ms with order: Gray -> Invert -> Blur -> Edge
+Swap 1: expected total 125 ms with order: Invert -> Gray -> Blur -> Edge
+Still over 100 ms: the Invert task will shorten its delay.
+[cam] saved Images\capture_001.png
+Camera Success!
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
+Invert Success!
+Invert delay cut from 78 ms to 21 ms to keep the deadline
 img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
 Gray Success!
 img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
@@ -742,87 +758,86 @@ Blur Success!
 img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
 Edge Success!
 --- Cycle 33 timing (ms) --- order: Invert -> Gray -> Blur -> Edge
-Invert delay: random 56 ms, used 5 ms (0.005 s), swaps: 1
-  1. Invert  21 ms (work 16 + delay 5)
-  2. Gray    12 ms (share of the time left: 27 ms)
-  3. Blur    15 ms (share of the time left: 32 ms)
-  4. Edge    12 ms (share of the time left: 18 ms)
-Total pipeline: 62 ms, remaining: 38 ms -> deadline met
+Invert delay: random 78 ms, used 21 ms (0.021 s), swaps: 1
+  1. Invert  36 ms (work 15 + delay 21)
+  2. Gray    12 ms (share of the time left: 22 ms)
+  3. Blur    15 ms (share of the time left: 22 ms)
+  4. Edge    11 ms (share of the time left: 18 ms)
+Total pipeline: 74 ms, remaining: 26 ms -> deadline met
 
 ===== Pipeline 1 - cycle 34 (tick 33001) =====
-Delay 44 ms, expected total 99 ms with order: Gray -> Invert -> Blur -> Edge
+Delay 47 ms, expected total 100 ms with order: Gray -> Invert -> Blur -> Edge
 [cam] saved Images\capture_001.png
 Camera Success!
 img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
 Gray Success!
 img_invert_process: Images\greyscale_001.png -> Images\invert_001.png
 Invert Success!
-Invert delay cut from 44 ms to 13 ms to keep the deadline
+Invert delay cut from 47 ms to 20 ms to keep the deadline
 img_blur_process: Images\invert_001.png -> Images\blur_001.png
 Blur Success!
 img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
 Edge Success!
 --- Cycle 34 timing (ms) --- order: Gray -> Invert -> Blur -> Edge
-Invert delay: random 44 ms, used 13 ms (0.013 s), swaps: 0
-  1. Gray    15 ms (share of the time left: 23 ms)
-  2. Invert  25 ms (work 12 + delay 13)
-  3. Blur    18 ms (share of the time left: 28 ms)
-  4. Edge    11 ms (share of the time left: 23 ms)
-Total pipeline: 69 ms, remaining: 31 ms -> deadline met
+Invert delay: random 47 ms, used 20 ms (0.020 s), swaps: 0
+  1. Gray    11 ms (share of the time left: 22 ms)
+  2. Invert  30 ms (work 10 + delay 20)
+  3. Blur    14 ms (share of the time left: 27 ms)
+  4. Edge     9 ms (share of the time left: 20 ms)
+Total pipeline: 64 ms, remaining: 36 ms -> deadline met
 
 ===== Pipeline 1 - cycle 35 (tick 34001) =====
-Delay 32 ms, expected total 88 ms with order: Gray -> Invert -> Blur -> Edge
-[cam] saved Images\capture_001.png
-Camera Success!
-img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
-Gray Success!
-img_invert_process: Images\greyscale_001.png -> Images\invert_001.png
-Invert Success!
-Invert delay cut from 32 ms to 9 ms to keep the deadline
-img_blur_process: Images\invert_001.png -> Images\blur_001.png
-Blur Success!
-img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
-Edge Success!
---- Cycle 35 timing (ms) --- order: Gray -> Invert -> Blur -> Edge
-Invert delay: random 32 ms, used 9 ms (0.009 s), swaps: 0
-  1. Gray    17 ms (share of the time left: 26 ms)
-  2. Invert  21 ms (work 12 + delay 9)
-  3. Blur    19 ms (share of the time left: 32 ms)
-  4. Edge    12 ms (share of the time left: 19 ms)
-Total pipeline: 71 ms, remaining: 29 ms -> deadline met
-
-===== Pipeline 1 - cycle 36 (tick 35001) =====
-Delay 88 ms, expected total 148 ms with order: Gray -> Invert -> Blur -> Edge
-Swap 1: expected total 148 ms with order: Invert -> Gray -> Blur -> Edge
+Delay 79 ms, expected total 123 ms with order: Gray -> Invert -> Blur -> Edge
+Swap 1: expected total 123 ms with order: Invert -> Gray -> Blur -> Edge
 Still over 100 ms: the Invert task will shorten its delay.
 [cam] saved Images\capture_001.png
 Camera Success!
 img_invert_process: Images\capture_001.png -> Images\invert_001.png
 Invert Success!
-Invert delay cut from 88 ms to 1 ms to keep the deadline
+Invert delay cut from 79 ms to 18 ms to keep the deadline
 img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
 Gray Success!
 img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
 Blur Success!
 img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
 Edge Success!
---- Cycle 36 timing (ms) --- order: Invert -> Gray -> Blur -> Edge
-Invert delay: random 88 ms, used 1 ms (0.001 s), swaps: 1
-  1. Invert  19 ms (work 18 + delay 1)
-  2. Gray    14 ms (share of the time left: 28 ms)
-  3. Blur    13 ms (share of the time left: 32 ms)
-  4. Edge    12 ms (share of the time left: 20 ms)
-Total pipeline: 59 ms, remaining: 41 ms -> deadline met
+--- Cycle 35 timing (ms) --- order: Invert -> Gray -> Blur -> Edge
+Invert delay: random 79 ms, used 18 ms (0.018 s), swaps: 1
+  1. Invert  33 ms (work 15 + delay 18)
+  2. Gray    10 ms (share of the time left: 21 ms)
+  3. Blur    14 ms (share of the time left: 27 ms)
+  4. Edge    10 ms (share of the time left: 17 ms)
+Total pipeline: 67 ms, remaining: 33 ms -> deadline met
+
+===== Pipeline 1 - cycle 36 (tick 35001) =====
+Delay 16 ms, expected total 65 ms with order: Gray -> Invert -> Blur -> Edge
+[cam] saved Images\capture_001.png
+Camera Success!
+img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
+Gray Success!
+img_invert_process: Images\greyscale_001.png -> Images\invert_001.png
+Invert Success!
+img_blur_process: Images\invert_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+--- Cycle 36 timing (ms) --- order: Gray -> Invert -> Blur -> Edge
+Invert delay: random 16 ms, used 16 ms (0.016 s), swaps: 0
+  1. Gray    12 ms (share of the time left: 21 ms)
+  2. Invert  26 ms (work 10 + delay 16)
+  3. Blur    17 ms (share of the time left: 30 ms)
+  4. Edge    10 ms (share of the time left: 21 ms)
+Total pipeline: 67 ms, remaining: 33 ms -> deadline met
 
 ===== Pipeline 1 - cycle 37 (tick 36001) =====
-Delay 78 ms, expected total 135 ms with order: Gray -> Invert -> Blur -> Edge
-Swap 1: expected total 135 ms with order: Invert -> Gray -> Blur -> Edge
+Delay 59 ms, expected total 108 ms with order: Gray -> Invert -> Blur -> Edge
+Swap 1: expected total 108 ms with order: Invert -> Gray -> Blur -> Edge
 Still over 100 ms: the Invert task will shorten its delay.
 [cam] saved Images\capture_001.png
 Camera Success!
 img_invert_process: Images\capture_001.png -> Images\invert_001.png
 Invert Success!
-Invert delay cut from 78 ms to 12 ms to keep the deadline
+Invert delay cut from 59 ms to 13 ms to keep the deadline
 img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
 Gray Success!
 img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
@@ -830,43 +845,43 @@ Blur Success!
 img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
 Edge Success!
 --- Cycle 37 timing (ms) --- order: Invert -> Gray -> Blur -> Edge
-Invert delay: random 78 ms, used 12 ms (0.012 s), swaps: 1
-  1. Invert  28 ms (work 16 + delay 12)
-  2. Gray    12 ms (share of the time left: 25 ms)
-  3. Blur    12 ms (share of the time left: 24 ms)
-  4. Edge    11 ms (share of the time left: 22 ms)
-Total pipeline: 63 ms, remaining: 37 ms -> deadline met
+Invert delay: random 59 ms, used 13 ms (0.013 s), swaps: 1
+  1. Invert  28 ms (work 15 + delay 13)
+  2. Gray    12 ms (share of the time left: 22 ms)
+  3. Blur    11 ms (share of the time left: 31 ms)
+  4. Edge     9 ms (share of the time left: 18 ms)
+Total pipeline: 61 ms, remaining: 39 ms -> deadline met
 
 ===== Pipeline 1 - cycle 38 (tick 37001) =====
-Delay 21 ms, expected total 72 ms with order: Gray -> Invert -> Blur -> Edge
+Delay 37 ms, expected total 84 ms with order: Gray -> Invert -> Blur -> Edge
 [cam] saved Images\capture_001.png
 Camera Success!
 img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
 Gray Success!
 img_invert_process: Images\greyscale_001.png -> Images\invert_001.png
 Invert Success!
-Invert delay cut from 21 ms to 17 ms to keep the deadline
+Invert delay cut from 37 ms to 23 ms to keep the deadline
 img_blur_process: Images\invert_001.png -> Images\blur_001.png
 Blur Success!
 img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
 Edge Success!
 --- Cycle 38 timing (ms) --- order: Gray -> Invert -> Blur -> Edge
-Invert delay: random 21 ms, used 17 ms (0.017 s), swaps: 0
-  1. Gray    14 ms (share of the time left: 24 ms)
-  2. Invert  29 ms (work 12 + delay 17)
-  3. Blur    17 ms (share of the time left: 24 ms)
-  4. Edge    11 ms (share of the time left: 22 ms)
-Total pipeline: 73 ms, remaining: 27 ms -> deadline met
+Invert delay: random 37 ms, used 23 ms (0.023 s), swaps: 0
+  1. Gray    12 ms (share of the time left: 24 ms)
+  2. Invert  35 ms (work 12 + delay 23)
+  3. Blur    17 ms (share of the time left: 22 ms)
+  4. Edge    10 ms (share of the time left: 18 ms)
+Total pipeline: 74 ms, remaining: 26 ms -> deadline met
 
 ===== Pipeline 1 - cycle 39 (tick 38001) =====
-Delay 75 ms, expected total 129 ms with order: Gray -> Invert -> Blur -> Edge
-Swap 1: expected total 129 ms with order: Invert -> Gray -> Blur -> Edge
+Delay 66 ms, expected total 117 ms with order: Gray -> Invert -> Blur -> Edge
+Swap 1: expected total 117 ms with order: Invert -> Gray -> Blur -> Edge
 Still over 100 ms: the Invert task will shorten its delay.
 [cam] saved Images\capture_001.png
 Camera Success!
 img_invert_process: Images\capture_001.png -> Images\invert_001.png
 Invert Success!
-Invert delay cut from 75 ms to 5 ms to keep the deadline
+Invert delay cut from 66 ms to 10 ms to keep the deadline
 img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
 Gray Success!
 img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
@@ -874,45 +889,43 @@ Blur Success!
 img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
 Edge Success!
 --- Cycle 39 timing (ms) --- order: Invert -> Gray -> Blur -> Edge
-Invert delay: random 75 ms, used 5 ms (0.005 s), swaps: 1
-  1. Invert  25 ms (work 20 + delay 5)
-  2. Gray    17 ms (share of the time left: 25 ms)
-  3. Blur    12 ms (share of the time left: 30 ms)
-  4. Edge    14 ms (share of the time left: 19 ms)
-Total pipeline: 69 ms, remaining: 31 ms -> deadline met
+Invert delay: random 66 ms, used 10 ms (0.010 s), swaps: 1
+  1. Invert  28 ms (work 18 + delay 10)
+  2. Gray    10 ms (share of the time left: 22 ms)
+  3. Blur    11 ms (share of the time left: 31 ms)
+  4. Edge     9 ms (share of the time left: 18 ms)
+Total pipeline: 59 ms, remaining: 41 ms -> deadline met
 
 ===== Pipeline 1 - cycle 40 (tick 39001) =====
-Delay 76 ms, expected total 139 ms with order: Gray -> Invert -> Blur -> Edge
-Swap 1: expected total 139 ms with order: Invert -> Gray -> Blur -> Edge
-Still over 100 ms: the Invert task will shorten its delay.
+Delay 45 ms, expected total 93 ms with order: Gray -> Invert -> Blur -> Edge
 [cam] saved Images\capture_001.png
 Camera Success!
-img_invert_process: Images\capture_001.png -> Images\invert_001.png
-Invert Success!
-Invert delay cut from 76 ms to 5 ms to keep the deadline
-img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
+img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
 Gray Success!
-img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
+img_invert_process: Images\greyscale_001.png -> Images\invert_001.png
+Invert Success!
+Invert delay cut from 45 ms to 26 ms to keep the deadline
+img_blur_process: Images\invert_001.png -> Images\blur_001.png
 Blur Success!
 img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
 Edge Success!
---- Cycle 40 timing (ms) --- order: Invert -> Gray -> Blur -> Edge
-Invert delay: random 76 ms, used 5 ms (0.005 s), swaps: 1
-  1. Invert  24 ms (work 19 + delay 5)
-  2. Gray    11 ms (share of the time left: 30 ms)
-  3. Blur    13 ms (share of the time left: 21 ms)
-  4. Edge    12 ms (share of the time left: 24 ms)
-Total pipeline: 60 ms, remaining: 40 ms -> deadline met
+--- Cycle 40 timing (ms) --- order: Gray -> Invert -> Blur -> Edge
+Invert delay: random 45 ms, used 26 ms (0.026 s), swaps: 0
+  1. Gray    11 ms (share of the time left: 21 ms)
+  2. Invert  36 ms (work 10 + delay 26)
+  3. Blur    17 ms (share of the time left: 23 ms)
+  4. Edge     9 ms (share of the time left: 19 ms)
+Total pipeline: 74 ms, remaining: 26 ms -> deadline met
 
 ===== Pipeline 1 - cycle 41 (tick 40001) =====
-Delay 70 ms, expected total 125 ms with order: Gray -> Invert -> Blur -> Edge
-Swap 1: expected total 125 ms with order: Invert -> Gray -> Blur -> Edge
+Delay 77 ms, expected total 124 ms with order: Gray -> Invert -> Blur -> Edge
+Swap 1: expected total 124 ms with order: Invert -> Gray -> Blur -> Edge
 Still over 100 ms: the Invert task will shorten its delay.
 [cam] saved Images\capture_001.png
 Camera Success!
 img_invert_process: Images\capture_001.png -> Images\invert_001.png
 Invert Success!
-Invert delay cut from 70 ms to 13 ms to keep the deadline
+Invert delay cut from 77 ms to 14 ms to keep the deadline
 img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
 Gray Success!
 img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
@@ -920,100 +933,102 @@ Blur Success!
 img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
 Edge Success!
 --- Cycle 41 timing (ms) --- order: Invert -> Gray -> Blur -> Edge
-Invert delay: random 70 ms, used 13 ms (0.013 s), swaps: 1
-  1. Invert  31 ms (work 18 + delay 13)
-  2. Gray    13 ms (share of the time left: 21 ms)
-  3. Blur    13 ms (share of the time left: 24 ms)
-  4. Edge    13 ms (share of the time left: 23 ms)
-Total pipeline: 71 ms, remaining: 29 ms -> deadline met
+Invert delay: random 77 ms, used 14 ms (0.014 s), swaps: 1
+  1. Invert  30 ms (work 16 + delay 14)
+  2. Gray    11 ms (share of the time left: 20 ms)
+  3. Blur    13 ms (share of the time left: 32 ms)
+  4. Edge     9 ms (share of the time left: 17 ms)
+Total pipeline: 64 ms, remaining: 36 ms -> deadline met
 
 ===== Pipeline 1 - cycle 42 (tick 41001) =====
-Delay 29 ms, expected total 86 ms with order: Gray -> Invert -> Blur -> Edge
+Delay 51 ms, expected total 100 ms with order: Gray -> Invert -> Blur -> Edge
 [cam] saved Images\capture_001.png
 Camera Success!
 img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
 Gray Success!
 img_invert_process: Images\greyscale_001.png -> Images\invert_001.png
 Invert Success!
-Invert delay cut from 29 ms to 17 ms to keep the deadline
+Invert delay cut from 51 ms to 24 ms to keep the deadline
 img_blur_process: Images\invert_001.png -> Images\blur_001.png
 Blur Success!
 img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
 Edge Success!
 --- Cycle 42 timing (ms) --- order: Gray -> Invert -> Blur -> Edge
-Invert delay: random 29 ms, used 17 ms (0.017 s), swaps: 0
-  1. Gray    12 ms (share of the time left: 23 ms)
-  2. Invert  29 ms (work 12 + delay 17)
-  3. Blur    17 ms (share of the time left: 23 ms)
-  4. Edge    11 ms (share of the time left: 23 ms)
-Total pipeline: 69 ms, remaining: 31 ms -> deadline met
+Invert delay: random 51 ms, used 24 ms (0.024 s), swaps: 0
+  1. Gray    11 ms (share of the time left: 22 ms)
+  2. Invert  34 ms (work 10 + delay 24)
+  3. Blur    18 ms (share of the time left: 26 ms)
+  4. Edge    11 ms (share of the time left: 18 ms)
+Total pipeline: 75 ms, remaining: 25 ms -> deadline met
 
 ===== Pipeline 1 - cycle 43 (tick 42001) =====
-Delay 63 ms, expected total 115 ms with order: Gray -> Invert -> Blur -> Edge
-Swap 1: expected total 115 ms with order: Invert -> Gray -> Blur -> Edge
+Delay 16 ms, expected total 66 ms with order: Gray -> Invert -> Blur -> Edge
+[cam] saved Images\capture_001.png
+Camera Success!
+img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
+Gray Success!
+img_invert_process: Images\greyscale_001.png -> Images\invert_001.png
+Invert Success!
+img_blur_process: Images\invert_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+--- Cycle 43 timing (ms) --- order: Gray -> Invert -> Blur -> Edge
+Invert delay: random 16 ms, used 16 ms (0.016 s), swaps: 0
+  1. Gray    12 ms (share of the time left: 20 ms)
+  2. Invert  26 ms (work 10 + delay 16)
+  3. Blur    16 ms (share of the time left: 33 ms)
+  4. Edge    10 ms (share of the time left: 20 ms)
+Total pipeline: 64 ms, remaining: 36 ms -> deadline met
+
+===== Pipeline 1 - cycle 44 (tick 43001) =====
+Delay 80 ms, expected total 128 ms with order: Gray -> Invert -> Blur -> Edge
+Swap 1: expected total 128 ms with order: Invert -> Gray -> Blur -> Edge
 Still over 100 ms: the Invert task will shorten its delay.
 [cam] saved Images\capture_001.png
 Camera Success!
 img_invert_process: Images\capture_001.png -> Images\invert_001.png
 Invert Success!
-Invert delay cut from 63 ms to 9 ms to keep the deadline
+Invert delay cut from 80 ms to 13 ms to keep the deadline
 img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
 Gray Success!
 img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
 Blur Success!
 img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
 Edge Success!
---- Cycle 43 timing (ms) --- order: Invert -> Gray -> Blur -> Edge
-Invert delay: random 63 ms, used 9 ms (0.009 s), swaps: 1
-  1. Invert  27 ms (work 18 + delay 9)
-  2. Gray    13 ms (share of the time left: 21 ms)
-  3. Blur    13 ms (share of the time left: 31 ms)
-  4. Edge    12 ms (share of the time left: 20 ms)
-Total pipeline: 65 ms, remaining: 35 ms -> deadline met
-
-===== Pipeline 1 - cycle 44 (tick 43001) =====
-Delay 29 ms, expected total 85 ms with order: Gray -> Invert -> Blur -> Edge
-[cam] saved Images\capture_001.png
-Camera Success!
-img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
-Gray Success!
-img_invert_process: Images\greyscale_001.png -> Images\invert_001.png
-Invert Success!
-Invert delay cut from 29 ms to 15 ms to keep the deadline
-img_blur_process: Images\invert_001.png -> Images\blur_001.png
-Blur Success!
-img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
-Edge Success!
---- Cycle 44 timing (ms) --- order: Gray -> Invert -> Blur -> Edge
-Invert delay: random 29 ms, used 15 ms (0.015 s), swaps: 0
-  1. Gray    13 ms (share of the time left: 24 ms)
-  2. Invert  29 ms (work 14 + delay 15)
-  3. Blur    17 ms (share of the time left: 24 ms)
-  4. Edge    10 ms (share of the time left: 22 ms)
-Total pipeline: 69 ms, remaining: 31 ms -> deadline met
+--- Cycle 44 timing (ms) --- order: Invert -> Gray -> Blur -> Edge
+Invert delay: random 80 ms, used 13 ms (0.013 s), swaps: 1
+  1. Invert  29 ms (work 16 + delay 13)
+  2. Gray    13 ms (share of the time left: 22 ms)
+  3. Blur    12 ms (share of the time left: 29 ms)
+  4. Edge    10 ms (share of the time left: 18 ms)
+Total pipeline: 64 ms, remaining: 36 ms -> deadline met
 
 ===== Pipeline 1 - cycle 45 (tick 44001) =====
-Delay 13 ms, expected total 67 ms with order: Gray -> Invert -> Blur -> Edge
+Delay 74 ms, expected total 125 ms with order: Gray -> Invert -> Blur -> Edge
+Swap 1: expected total 125 ms with order: Invert -> Gray -> Blur -> Edge
+Still over 100 ms: the Invert task will shorten its delay.
 [cam] saved Images\capture_001.png
 Camera Success!
-img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
-Gray Success!
-img_invert_process: Images\greyscale_001.png -> Images\invert_001.png
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
 Invert Success!
-img_blur_process: Images\invert_001.png -> Images\blur_001.png
+Invert delay cut from 74 ms to 18 ms to keep the deadline
+img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
+Gray Success!
+img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
 Blur Success!
 img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
 Edge Success!
---- Cycle 45 timing (ms) --- order: Gray -> Invert -> Blur -> Edge
-Invert delay: random 13 ms, used 13 ms (0.013 s), swaps: 0
-  1. Gray    13 ms (share of the time left: 24 ms)
-  2. Invert  26 ms (work 13 + delay 13)
-  3. Blur    17 ms (share of the time left: 31 ms)
-  4. Edge    12 ms (share of the time left: 18 ms)
-Total pipeline: 69 ms, remaining: 31 ms -> deadline met
+--- Cycle 45 timing (ms) --- order: Invert -> Gray -> Blur -> Edge
+Invert delay: random 74 ms, used 18 ms (0.018 s), swaps: 1
+  1. Invert  32 ms (work 14 + delay 18)
+  2. Gray    12 ms (share of the time left: 25 ms)
+  3. Blur    13 ms (share of the time left: 23 ms)
+  4. Edge    10 ms (share of the time left: 19 ms)
+Total pipeline: 68 ms, remaining: 32 ms -> deadline met
 
 ===== Pipeline 1 - cycle 46 (tick 45001) =====
-Delay 8 ms, expected total 63 ms with order: Gray -> Invert -> Blur -> Edge
+Delay 8 ms, expected total 57 ms with order: Gray -> Invert -> Blur -> Edge
 [cam] saved Images\capture_001.png
 Camera Success!
 img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
@@ -1026,190 +1041,189 @@ img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
 Edge Success!
 --- Cycle 46 timing (ms) --- order: Gray -> Invert -> Blur -> Edge
 Invert delay: random 8 ms, used 8 ms (0.008 s), swaps: 0
-  1. Gray    12 ms (share of the time left: 25 ms)
-  2. Invert  18 ms (work 10 + delay 8)
-  3. Blur    15 ms (share of the time left: 33 ms)
-  4. Edge    11 ms (share of the time left: 23 ms)
-Total pipeline: 56 ms, remaining: 44 ms -> deadline met
+  1. Gray    12 ms (share of the time left: 27 ms)
+  2. Invert  19 ms (work 11 + delay 8)
+  3. Blur    13 ms (share of the time left: 30 ms)
+  4. Edge     9 ms (share of the time left: 23 ms)
+Total pipeline: 53 ms, remaining: 47 ms -> deadline met
 
 ===== Pipeline 1 - cycle 47 (tick 46001) =====
-Delay 47 ms, expected total 95 ms with order: Gray -> Invert -> Blur -> Edge
+Delay 7 ms, expected total 52 ms with order: Gray -> Invert -> Blur -> Edge
 [cam] saved Images\capture_001.png
 Camera Success!
 img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
 Gray Success!
 img_invert_process: Images\greyscale_001.png -> Images\invert_001.png
 Invert Success!
-Invert delay cut from 47 ms to 15 ms to keep the deadline
 img_blur_process: Images\invert_001.png -> Images\blur_001.png
 Blur Success!
 img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
 Edge Success!
 --- Cycle 47 timing (ms) --- order: Gray -> Invert -> Blur -> Edge
-Invert delay: random 47 ms, used 15 ms (0.015 s), swaps: 0
-  1. Gray    14 ms (share of the time left: 23 ms)
-  2. Invert  27 ms (work 12 + delay 15)
-  3. Blur    17 ms (share of the time left: 28 ms)
-  4. Edge    12 ms (share of the time left: 21 ms)
-Total pipeline: 70 ms, remaining: 30 ms -> deadline met
+Invert delay: random 7 ms, used 7 ms (0.007 s), swaps: 0
+  1. Gray    11 ms (share of the time left: 28 ms)
+  2. Invert  18 ms (work 11 + delay 7)
+  3. Blur    16 ms (share of the time left: 31 ms)
+  4. Edge    10 ms (share of the time left: 21 ms)
+Total pipeline: 55 ms, remaining: 45 ms -> deadline met
 
 ===== Pipeline 1 - cycle 48 (tick 47001) =====
-Delay 35 ms, expected total 90 ms with order: Gray -> Invert -> Blur -> Edge
+Delay 49 ms, expected total 97 ms with order: Gray -> Invert -> Blur -> Edge
 [cam] saved Images\capture_001.png
 Camera Success!
 img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
 Gray Success!
 img_invert_process: Images\greyscale_001.png -> Images\invert_001.png
 Invert Success!
-Invert delay cut from 35 ms to 15 ms to keep the deadline
+Invert delay cut from 49 ms to 19 ms to keep the deadline
 img_blur_process: Images\invert_001.png -> Images\blur_001.png
 Blur Success!
 img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
 Edge Success!
 --- Cycle 48 timing (ms) --- order: Gray -> Invert -> Blur -> Edge
-Invert delay: random 35 ms, used 15 ms (0.015 s), swaps: 0
-  1. Gray    12 ms (share of the time left: 24 ms)
-  2. Invert  25 ms (work 10 + delay 15)
-  3. Blur    19 ms (share of the time left: 29 ms)
-  4. Edge    11 ms (share of the time left: 20 ms)
-Total pipeline: 69 ms, remaining: 31 ms -> deadline met
+Invert delay: random 49 ms, used 19 ms (0.019 s), swaps: 0
+  1. Gray    11 ms (share of the time left: 20 ms)
+  2. Invert  30 ms (work 11 + delay 19)
+  3. Blur    16 ms (share of the time left: 30 ms)
+  4. Edge    10 ms (share of the time left: 18 ms)
+Total pipeline: 67 ms, remaining: 33 ms -> deadline met
 
 ===== Pipeline 1 - cycle 49 (tick 48001) =====
-Delay 32 ms, expected total 84 ms with order: Gray -> Invert -> Blur -> Edge
+Delay 46 ms, expected total 94 ms with order: Gray -> Invert -> Blur -> Edge
 [cam] saved Images\capture_001.png
 Camera Success!
 img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
 Gray Success!
 img_invert_process: Images\greyscale_001.png -> Images\invert_001.png
 Invert Success!
-Invert delay cut from 32 ms to 12 ms to keep the deadline
+Invert delay cut from 46 ms to 20 ms to keep the deadline
 img_blur_process: Images\invert_001.png -> Images\blur_001.png
 Blur Success!
 img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
 Edge Success!
 --- Cycle 49 timing (ms) --- order: Gray -> Invert -> Blur -> Edge
-Invert delay: random 32 ms, used 12 ms (0.012 s), swaps: 0
-  1. Gray    13 ms (share of the time left: 21 ms)
-  2. Invert  24 ms (work 12 + delay 12)
-  3. Blur    18 ms (share of the time left: 34 ms)
-  4. Edge    13 ms (share of the time left: 19 ms)
-Total pipeline: 69 ms, remaining: 31 ms -> deadline met
+Invert delay: random 46 ms, used 20 ms (0.020 s), swaps: 0
+  1. Gray    11 ms (share of the time left: 20 ms)
+  2. Invert  30 ms (work 10 + delay 20)
+  3. Blur    20 ms (share of the time left: 30 ms)
+  4. Edge     9 ms (share of the time left: 18 ms)
+Total pipeline: 71 ms, remaining: 29 ms -> deadline met
 
 ===== Pipeline 1 - cycle 50 (tick 49001) =====
-Delay 19 ms, expected total 75 ms with order: Gray -> Invert -> Blur -> Edge
+Delay 44 ms, expected total 94 ms with order: Gray -> Invert -> Blur -> Edge
 [cam] saved Images\capture_001.png
 Camera Success!
 img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
 Gray Success!
 img_invert_process: Images\greyscale_001.png -> Images\invert_001.png
 Invert Success!
-Invert delay cut from 19 ms to 8 ms to keep the deadline
+Invert delay cut from 44 ms to 15 ms to keep the deadline
 img_blur_process: Images\invert_001.png -> Images\blur_001.png
 Blur Success!
 img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
 Edge Success!
 --- Cycle 50 timing (ms) --- order: Gray -> Invert -> Blur -> Edge
-Invert delay: random 19 ms, used 8 ms (0.008 s), swaps: 0
-  1. Gray    14 ms (share of the time left: 23 ms)
-  2. Invert  21 ms (work 13 + delay 8)
-  3. Blur    17 ms (share of the time left: 32 ms)
-  4. Edge    11 ms (share of the time left: 23 ms)
-Total pipeline: 66 ms, remaining: 34 ms -> deadline met
+Invert delay: random 44 ms, used 15 ms (0.015 s), swaps: 0
+  1. Gray    12 ms (share of the time left: 20 ms)
+  2. Invert  26 ms (work 11 + delay 15)
+  3. Blur    17 ms (share of the time left: 37 ms)
+  4. Edge     9 ms (share of the time left: 16 ms)
+Total pipeline: 65 ms, remaining: 35 ms -> deadline met
 
 ===== Pipeline 1 - cycle 51 (tick 50001) =====
-Delay 23 ms, expected total 78 ms with order: Gray -> Invert -> Blur -> Edge
+Delay 21 ms, expected total 70 ms with order: Gray -> Invert -> Blur -> Edge
 [cam] saved Images\capture_001.png
 Camera Success!
 img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
 Gray Success!
 img_invert_process: Images\greyscale_001.png -> Images\invert_001.png
 Invert Success!
-Invert delay cut from 23 ms to 13 ms to keep the deadline
+Invert delay cut from 21 ms to 19 ms to keep the deadline
 img_blur_process: Images\invert_001.png -> Images\blur_001.png
 Blur Success!
 img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
 Edge Success!
 --- Cycle 51 timing (ms) --- order: Gray -> Invert -> Blur -> Edge
-Invert delay: random 23 ms, used 13 ms (0.013 s), swaps: 0
-  1. Gray    14 ms (share of the time left: 25 ms)
-  2. Invert  25 ms (work 12 + delay 13)
-  3. Blur    20 ms (share of the time left: 30 ms)
-  4. Edge    12 ms (share of the time left: 19 ms)
-Total pipeline: 71 ms, remaining: 29 ms -> deadline met
+Invert delay: random 21 ms, used 19 ms (0.019 s), swaps: 0
+  1. Gray    12 ms (share of the time left: 22 ms)
+  2. Invert  29 ms (work 10 + delay 19)
+  3. Blur    14 ms (share of the time left: 31 ms)
+  4. Edge    10 ms (share of the time left: 16 ms)
+Total pipeline: 66 ms, remaining: 34 ms -> deadline met
 
 ===== Pipeline 1 - cycle 52 (tick 51001) =====
-Delay 64 ms, expected total 122 ms with order: Gray -> Invert -> Blur -> Edge
-Swap 1: expected total 122 ms with order: Invert -> Gray -> Blur -> Edge
+Delay 19 ms, expected total 65 ms with order: Gray -> Invert -> Blur -> Edge
+[cam] saved Images\capture_001.png
+Camera Success!
+img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
+Gray Success!
+img_invert_process: Images\greyscale_001.png -> Images\invert_001.png
+Invert Success!
+img_blur_process: Images\invert_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+--- Cycle 52 timing (ms) --- order: Gray -> Invert -> Blur -> Edge
+Invert delay: random 19 ms, used 19 ms (0.019 s), swaps: 0
+  1. Gray    11 ms (share of the time left: 22 ms)
+  2. Invert  32 ms (work 13 + delay 19)
+  3. Blur    14 ms (share of the time left: 26 ms)
+  4. Edge     9 ms (share of the time left: 18 ms)
+Total pipeline: 66 ms, remaining: 34 ms -> deadline met
+
+===== Pipeline 1 - cycle 53 (tick 52001) =====
+Delay 76 ms, expected total 123 ms with order: Gray -> Invert -> Blur -> Edge
+Swap 1: expected total 123 ms with order: Invert -> Gray -> Blur -> Edge
 Still over 100 ms: the Invert task will shorten its delay.
 [cam] saved Images\capture_001.png
 Camera Success!
 img_invert_process: Images\capture_001.png -> Images\invert_001.png
 Invert Success!
-Invert delay cut from 64 ms to 4 ms to keep the deadline
+Invert delay cut from 76 ms to 15 ms to keep the deadline
 img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
 Gray Success!
 img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
 Blur Success!
 img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
 Edge Success!
---- Cycle 52 timing (ms) --- order: Invert -> Gray -> Blur -> Edge
-Invert delay: random 64 ms, used 4 ms (0.004 s), swaps: 1
-  1. Invert  21 ms (work 17 + delay 4)
-  2. Gray    12 ms (share of the time left: 24 ms)
-  3. Blur    14 ms (share of the time left: 34 ms)
-  4. Edge    11 ms (share of the time left: 20 ms)
-Total pipeline: 59 ms, remaining: 41 ms -> deadline met
-
-===== Pipeline 1 - cycle 53 (tick 52001) =====
-Delay 44 ms, expected total 98 ms with order: Gray -> Invert -> Blur -> Edge
-[cam] saved Images\capture_001.png
-Camera Success!
-img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
-Gray Success!
-img_invert_process: Images\greyscale_001.png -> Images\invert_001.png
-Invert Success!
-Invert delay cut from 44 ms to 18 ms to keep the deadline
-img_blur_process: Images\invert_001.png -> Images\blur_001.png
-Blur Success!
-img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
-Edge Success!
---- Cycle 53 timing (ms) --- order: Gray -> Invert -> Blur -> Edge
-Invert delay: random 44 ms, used 18 ms (0.018 s), swaps: 0
-  1. Gray    13 ms (share of the time left: 23 ms)
-  2. Invert  29 ms (work 11 + delay 18)
-  3. Blur    17 ms (share of the time left: 26 ms)
-  4. Edge    10 ms (share of the time left: 21 ms)
-Total pipeline: 70 ms, remaining: 30 ms -> deadline met
+--- Cycle 53 timing (ms) --- order: Invert -> Gray -> Blur -> Edge
+Invert delay: random 76 ms, used 15 ms (0.015 s), swaps: 1
+  1. Invert  33 ms (work 18 + delay 15)
+  2. Gray    10 ms (share of the time left: 21 ms)
+  3. Blur    12 ms (share of the time left: 27 ms)
+  4. Edge     9 ms (share of the time left: 17 ms)
+Total pipeline: 64 ms, remaining: 36 ms -> deadline met
 
 ===== Pipeline 1 - cycle 54 (tick 53001) =====
-Delay 14 ms, expected total 65 ms with order: Gray -> Invert -> Blur -> Edge
+Delay 30 ms, expected total 79 ms with order: Gray -> Invert -> Blur -> Edge
 [cam] saved Images\capture_001.png
 Camera Success!
 img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
 Gray Success!
 img_invert_process: Images\greyscale_001.png -> Images\invert_001.png
 Invert Success!
+Invert delay cut from 30 ms to 23 ms to keep the deadline
 img_blur_process: Images\invert_001.png -> Images\blur_001.png
 Blur Success!
 img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
 Edge Success!
 --- Cycle 54 timing (ms) --- order: Gray -> Invert -> Blur -> Edge
-Invert delay: random 14 ms, used 14 ms (0.014 s), swaps: 0
-  1. Gray    13 ms (share of the time left: 24 ms)
-  2. Invert  25 ms (work 11 + delay 14)
-  3. Blur    18 ms (share of the time left: 31 ms)
-  4. Edge    13 ms (share of the time left: 18 ms)
-Total pipeline: 69 ms, remaining: 31 ms -> deadline met
+Invert delay: random 30 ms, used 23 ms (0.023 s), swaps: 0
+  1. Gray    11 ms (share of the time left: 20 ms)
+  2. Invert  35 ms (work 12 + delay 23)
+  3. Blur    17 ms (share of the time left: 25 ms)
+  4. Edge    12 ms (share of the time left: 18 ms)
+Total pipeline: 75 ms, remaining: 25 ms -> deadline met
 
 ===== Pipeline 1 - cycle 55 (tick 54001) =====
-Delay 67 ms, expected total 122 ms with order: Gray -> Invert -> Blur -> Edge
-Swap 1: expected total 122 ms with order: Invert -> Gray -> Blur -> Edge
+Delay 51 ms, expected total 103 ms with order: Gray -> Invert -> Blur -> Edge
+Swap 1: expected total 103 ms with order: Invert -> Gray -> Blur -> Edge
 Still over 100 ms: the Invert task will shorten its delay.
 [cam] saved Images\capture_001.png
 Camera Success!
 img_invert_process: Images\capture_001.png -> Images\invert_001.png
 Invert Success!
-Invert delay cut from 67 ms to 6 ms to keep the deadline
+Invert delay cut from 51 ms to 11 ms to keep the deadline
 img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
 Gray Success!
 img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
@@ -1217,85 +1231,91 @@ Blur Success!
 img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
 Edge Success!
 --- Cycle 55 timing (ms) --- order: Invert -> Gray -> Blur -> Edge
-Invert delay: random 67 ms, used 6 ms (0.006 s), swaps: 1
-  1. Invert  23 ms (work 17 + delay 6)
-  2. Gray    13 ms (share of the time left: 22 ms)
-  3. Blur    14 ms (share of the time left: 31 ms)
-  4. Edge    12 ms (share of the time left: 22 ms)
-Total pipeline: 64 ms, remaining: 36 ms -> deadline met
+Invert delay: random 51 ms, used 11 ms (0.011 s), swaps: 1
+  1. Invert  27 ms (work 16 + delay 11)
+  2. Gray    11 ms (share of the time left: 20 ms)
+  3. Blur    12 ms (share of the time left: 31 ms)
+  4. Edge     9 ms (share of the time left: 21 ms)
+Total pipeline: 59 ms, remaining: 41 ms -> deadline met
 
 ===== Pipeline 1 - cycle 56 (tick 55001) =====
-Delay 31 ms, expected total 87 ms with order: Gray -> Invert -> Blur -> Edge
-[cam] saved Images\capture_001.png
-Camera Success!
-img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
-Gray Success!
-img_invert_process: Images\greyscale_001.png -> Images\invert_001.png
-Invert Success!
-Invert delay cut from 31 ms to 16 ms to keep the deadline
-img_blur_process: Images\invert_001.png -> Images\blur_001.png
-Blur Success!
-img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
-Edge Success!
---- Cycle 56 timing (ms) --- order: Gray -> Invert -> Blur -> Edge
-Invert delay: random 31 ms, used 16 ms (0.016 s), swaps: 0
-  1. Gray    13 ms (share of the time left: 24 ms)
-  2. Invert  28 ms (work 12 + delay 16)
-  3. Blur    18 ms (share of the time left: 25 ms)
-  4. Edge    10 ms (share of the time left: 22 ms)
-Total pipeline: 70 ms, remaining: 30 ms -> deadline met
-
-===== Pipeline 1 - cycle 57 (tick 56001) =====
-Delay 36 ms, expected total 89 ms with order: Gray -> Invert -> Blur -> Edge
-[cam] saved Images\capture_001.png
-Camera Success!
-img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
-Gray Success!
-img_invert_process: Images\greyscale_001.png -> Images\invert_001.png
-Invert Success!
-Invert delay cut from 36 ms to 15 ms to keep the deadline
-img_blur_process: Images\invert_001.png -> Images\blur_001.png
-Blur Success!
-img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
-Edge Success!
---- Cycle 57 timing (ms) --- order: Gray -> Invert -> Blur -> Edge
-Invert delay: random 36 ms, used 15 ms (0.015 s), swaps: 0
-  1. Gray    14 ms (share of the time left: 23 ms)
-  2. Invert  25 ms (work 10 + delay 15)
-  3. Blur    24 ms (share of the time left: 32 ms)
-  4. Edge    11 ms (share of the time left: 18 ms)
-Total pipeline: 75 ms, remaining: 25 ms -> deadline met
-
-===== Pipeline 1 - cycle 58 (tick 57001) =====
-Delay 28 ms, expected total 87 ms with order: Gray -> Invert -> Blur -> Edge
-[cam] saved Images\capture_001.png
-Camera Success!
-img_grayscale_process: Images\capture_001.png -> Images\greyscale_001.png
-Gray Success!
-img_invert_process: Images\greyscale_001.png -> Images\invert_001.png
-Invert Success!
-Invert delay cut from 28 ms to 6 ms to keep the deadline
-img_blur_process: Images\invert_001.png -> Images\blur_001.png
-Blur Success!
-img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
-Edge Success!
---- Cycle 58 timing (ms) --- order: Gray -> Invert -> Blur -> Edge
-Invert delay: random 28 ms, used 6 ms (0.006 s), swaps: 0
-  1. Gray    15 ms (share of the time left: 23 ms)
-  2. Invert  17 ms (work 11 + delay 6)
-  3. Blur    18 ms (share of the time left: 40 ms)
-  4. Edge    11 ms (share of the time left: 18 ms)
-Total pipeline: 62 ms, remaining: 38 ms -> deadline met
-
-===== Pipeline 1 - cycle 59 (tick 58001) =====
-Delay 90 ms, expected total 145 ms with order: Gray -> Invert -> Blur -> Edge
-Swap 1: expected total 145 ms with order: Invert -> Gray -> Blur -> Edge
+Delay 83 ms, expected total 131 ms with order: Gray -> Invert -> Blur -> Edge
+Swap 1: expected total 131 ms with order: Invert -> Gray -> Blur -> Edge
 Still over 100 ms: the Invert task will shorten its delay.
 [cam] saved Images\capture_001.png
 Camera Success!
 img_invert_process: Images\capture_001.png -> Images\invert_001.png
 Invert Success!
-Invert delay cut from 90 ms to 5 ms to keep the deadline
+Invert delay cut from 83 ms to 17 ms to keep the deadline
+img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
+Gray Success!
+img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+--- Cycle 56 timing (ms) --- order: Invert -> Gray -> Blur -> Edge
+Invert delay: random 83 ms, used 17 ms (0.017 s), swaps: 1
+  1. Invert  35 ms (work 18 + delay 17)
+  2. Gray    11 ms (share of the time left: 22 ms)
+  3. Blur    14 ms (share of the time left: 24 ms)
+  4. Edge     8 ms (share of the time left: 18 ms)
+Total pipeline: 68 ms, remaining: 32 ms -> deadline met
+
+===== Pipeline 1 - cycle 57 (tick 56001) =====
+Delay 70 ms, expected total 121 ms with order: Gray -> Invert -> Blur -> Edge
+Swap 1: expected total 121 ms with order: Invert -> Gray -> Blur -> Edge
+Still over 100 ms: the Invert task will shorten its delay.
+[cam] saved Images\capture_001.png
+Camera Success!
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
+Invert Success!
+Invert delay cut from 70 ms to 16 ms to keep the deadline
+img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
+Gray Success!
+img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+--- Cycle 57 timing (ms) --- order: Invert -> Gray -> Blur -> Edge
+Invert delay: random 70 ms, used 16 ms (0.016 s), swaps: 1
+  1. Invert  34 ms (work 18 + delay 16)
+  2. Gray    13 ms (share of the time left: 22 ms)
+  3. Blur    13 ms (share of the time left: 28 ms)
+  4. Edge     9 ms (share of the time left: 16 ms)
+Total pipeline: 70 ms, remaining: 30 ms -> deadline met
+
+===== Pipeline 1 - cycle 58 (tick 57001) =====
+Delay 51 ms, expected total 104 ms with order: Gray -> Invert -> Blur -> Edge
+Swap 1: expected total 104 ms with order: Invert -> Gray -> Blur -> Edge
+Still over 100 ms: the Invert task will shorten its delay.
+[cam] saved Images\capture_001.png
+Camera Success!
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
+Invert Success!
+Invert delay cut from 51 ms to 16 ms to keep the deadline
+img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
+Gray Success!
+img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
+Blur Success!
+img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
+Edge Success!
+--- Cycle 58 timing (ms) --- order: Invert -> Gray -> Blur -> Edge
+Invert delay: random 51 ms, used 16 ms (0.016 s), swaps: 1
+  1. Invert  32 ms (work 16 + delay 16)
+  2. Gray    12 ms (share of the time left: 25 ms)
+  3. Blur    11 ms (share of the time left: 25 ms)
+  4. Edge    10 ms (share of the time left: 17 ms)
+Total pipeline: 66 ms, remaining: 34 ms -> deadline met
+
+===== Pipeline 1 - cycle 59 (tick 58001) =====
+Delay 66 ms, expected total 115 ms with order: Gray -> Invert -> Blur -> Edge
+Swap 1: expected total 115 ms with order: Invert -> Gray -> Blur -> Edge
+Still over 100 ms: the Invert task will shorten its delay.
+[cam] saved Images\capture_001.png
+Camera Success!
+img_invert_process: Images\capture_001.png -> Images\invert_001.png
+Invert Success!
+Invert delay cut from 66 ms to 18 ms to keep the deadline
 img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
 Gray Success!
 img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
@@ -1303,22 +1323,22 @@ Blur Success!
 img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
 Edge Success!
 --- Cycle 59 timing (ms) --- order: Invert -> Gray -> Blur -> Edge
-Invert delay: random 90 ms, used 5 ms (0.005 s), swaps: 1
-  1. Invert  23 ms (work 18 + delay 5)
-  2. Gray    12 ms (share of the time left: 26 ms)
-  3. Blur    13 ms (share of the time left: 31 ms)
-  4. Edge    13 ms (share of the time left: 19 ms)
-Total pipeline: 63 ms, remaining: 37 ms -> deadline met
+Invert delay: random 66 ms, used 18 ms (0.018 s), swaps: 1
+  1. Invert  34 ms (work 16 + delay 18)
+  2. Gray    12 ms (share of the time left: 24 ms)
+  3. Blur    12 ms (share of the time left: 22 ms)
+  4. Edge    10 ms (share of the time left: 20 ms)
+Total pipeline: 70 ms, remaining: 30 ms -> deadline met
 
 ===== Pipeline 1 - cycle 60 (tick 59001) =====
-Delay 57 ms, expected total 113 ms with order: Gray -> Invert -> Blur -> Edge
-Swap 1: expected total 113 ms with order: Invert -> Gray -> Blur -> Edge
+Delay 58 ms, expected total 108 ms with order: Gray -> Invert -> Blur -> Edge
+Swap 1: expected total 108 ms with order: Invert -> Gray -> Blur -> Edge
 Still over 100 ms: the Invert task will shorten its delay.
 [cam] saved Images\capture_001.png
 Camera Success!
 img_invert_process: Images\capture_001.png -> Images\invert_001.png
 Invert Success!
-Invert delay cut from 57 ms to 12 ms to keep the deadline
+Invert delay cut from 58 ms to 18 ms to keep the deadline
 img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
 Gray Success!
 img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
@@ -1326,22 +1346,22 @@ Blur Success!
 img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
 Edge Success!
 --- Cycle 60 timing (ms) --- order: Invert -> Gray -> Blur -> Edge
-Invert delay: random 57 ms, used 12 ms (0.012 s), swaps: 1
-  1. Invert  29 ms (work 17 + delay 12)
-  2. Gray    12 ms (share of the time left: 22 ms)
-  3. Blur    14 ms (share of the time left: 24 ms)
-  4. Edge    12 ms (share of the time left: 24 ms)
-Total pipeline: 68 ms, remaining: 32 ms -> deadline met
+Invert delay: random 58 ms, used 18 ms (0.018 s), swaps: 1
+  1. Invert  33 ms (work 15 + delay 18)
+  2. Gray    13 ms (share of the time left: 23 ms)
+  3. Blur    11 ms (share of the time left: 23 ms)
+  4. Edge    11 ms (share of the time left: 19 ms)
+Total pipeline: 69 ms, remaining: 31 ms -> deadline met
 
 ===== Pipeline 1 - cycle 61 (tick 60001) =====
-Delay 67 ms, expected total 122 ms with order: Gray -> Invert -> Blur -> Edge
-Swap 1: expected total 122 ms with order: Invert -> Gray -> Blur -> Edge
+Delay 57 ms, expected total 107 ms with order: Gray -> Invert -> Blur -> Edge
+Swap 1: expected total 107 ms with order: Invert -> Gray -> Blur -> Edge
 Still over 100 ms: the Invert task will shorten its delay.
 [cam] saved Images\capture_001.png
 Camera Success!
 img_invert_process: Images\capture_001.png -> Images\invert_001.png
 Invert Success!
-Invert delay cut from 67 ms to 13 ms to keep the deadline
+Invert delay cut from 57 ms to 17 ms to keep the deadline
 img_grayscale_process: Images\invert_001.png -> Images\greyscale_001.png
 Gray Success!
 img_blur_process: Images\greyscale_001.png -> Images\blur_001.png
@@ -1349,18 +1369,11 @@ Blur Success!
 img_edge_process: Images\blur_001.png -> Images\edge_detection_001.png
 Edge Success!
 --- Cycle 61 timing (ms) --- order: Invert -> Gray -> Blur -> Edge
-Invert delay: random 67 ms, used 13 ms (0.013 s), swaps: 1
-  1. Invert  29 ms (work 16 + delay 13)
-  2. Gray    11 ms (share of the time left: 22 ms)
-  3. Blur    12 ms (share of the time left: 26 ms)
-  4. Edge    11 ms (share of the time left: 22 ms)
-Total pipeline: 63 ms, remaining: 37 ms -> deadline met
+Invert delay: random 57 ms, used 17 ms (0.017 s), swaps: 1
+  1. Invert  32 ms (work 15 + delay 17)
+  2. Gray    11 ms (share of the time left: 25 ms)
+  3. Blur    13 ms (share of the time left: 21 ms)
+  4. Edge     9 ms (share of the time left: 21 ms)
+Total pipeline: 66 ms, remaining: 34 ms -> deadline met
 
-===== Pipeline 1 - cycle 62 (tick 61001) =====
-Delay 66 ms, expected total 116 ms with order: Gray -> Invert -> Blur -> Edge
-Swap 1: expected total 116 ms with order: Invert -> Gray -> Blur -> Edge
-Still over 100 ms: the Invert task will shorten its delay.
-[cam] saved Images\capture_001.png
-Camera Success!
-img_invert_process: Images\capture_001.png -> Images\invert_001.png
 
