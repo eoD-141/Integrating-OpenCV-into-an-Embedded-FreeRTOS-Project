@@ -1,4 +1,4 @@
-# FreeRTOS Image Processing Pipelines (ENAU501, Milestones 1 and 2)
+# FreeRTOS Image Processing Pipelines
 
 This project runs FreeRTOS tasks that capture webcam frames and process them with OpenCV through a C/C++ bridge layer. It uses the FreeRTOS V8.2.2 Windows simulator port and Visual Studio (Debug | x64).
 
