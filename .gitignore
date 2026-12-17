@@ -14,4 +14,5 @@ Release/
 **/opencv/
 
 # Images written at run time
+**/Embedded_Project/Images/*.jpg
 **/Embedded_Project/Images/*.png

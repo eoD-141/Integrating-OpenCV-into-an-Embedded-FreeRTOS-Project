@@ -15,7 +15,8 @@
  *         edge). The order travels inside the queue message, so every step
  *         knows which step comes next, and the step priorities are set to
  *         match the order (first step = highest priority).
- * Task 2: the Invert task waits a random 0..90 ms. Before each frame the
+ * Task 2: the Invert task waits a random 0..90 ms at the end of the task
+ *         (after the inversion, before passing the frame on). Before each frame the
  *         Camera task estimates the total time; if it is over 100 ms, Invert
  *         is moved one place earlier (one adjacent swap) and the total is
  *         estimated again, until it fits or Invert is first. The Invert task
@@ -27,11 +28,11 @@
  */
 
 /* ---------------- Image paths in : Images\\ ---------------- */
-#define CAPTURE_PATH     "Images\\capture_001.png"
-#define INVERT_PATH      "Images\\invert_001.png"
-#define GREYSCALE_PATH   "Images\\greyscale_001.png"
-#define BLUR_PATH        "Images\\blur_001.png"
-#define EDGE_PATH        "Images\\edge_detection_001.png"
+#define CAPTURE_PATH     "Images\\capture_001.jpg"
+#define INVERT_PATH      "Images\\invert_001.jpg"
+#define GREYSCALE_PATH   "Images\\greyscale_001.jpg"
+#define BLUR_PATH        "Images\\blur_001.jpg"
+#define EDGE_PATH        "Images\\edge_detection_001.jpg"
 
 #define CAMERA_PERIOD_MS   1000
 #define DEADLINE_MS        100   /* the four steps must finish within 100 ms */
@@ -346,7 +347,11 @@ void vInvertTask(void* pvParameters)
             allowed = DEADLINE_MS - used - later - SAFETY_MARGIN_MS;
             if (allowed < 0) allowed = 0;
 
-            /* 3) Use the random delay, cut down to the time left. */
+            /* 3) Use the random delay, cut down to the time left. The TA
+               allows the delay at the start or at the end of the Invert
+               task; it is placed at the end (after the inversion, just
+               before the frame is passed on), so the real inversion time
+               is known when the time left is worked out. */
             msg.delayUsedMs = msg.delayMs;
             if (msg.delayUsedMs > allowed)
             {

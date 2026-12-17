@@ -55,9 +55,9 @@ Do this for Pipeline 1 first, then repeat for Pipeline 2.
 
 ```
 ===== Pipeline 1 - cycle 1 (tick 1) =====
-[cam] saved Images\capture_001.png
+[cam] saved Images\capture_001.jpg
 Camera Success!
-img_invert_process: Images\capture_001.png -> Images\invert_001.png
+img_invert_process: Images\capture_001.jpg -> Images\invert_001.jpg
 Invert Success!
 ... Gray / Blur / Edge Success!
 Cycle 1 done in 61 ms
@@ -68,7 +68,7 @@ Cycle 1 done in 61 ms
 - [ ] Cycle numbers count up 1, 2, 3, … and the ticks go 1, 1001, 2001, … (exactly 1000 apart).
 - [ ] Every cycle shows all five `Success!` lines and no `Failed!`.
 - [ ] A new cycle appears roughly every 1.5–2 seconds of real time. That is normal: the Windows simulator's 1000 ticks take a bit longer than 1 s.
-- [ ] `Images` next to `RTOSDemo.sln` holds `capture_001.png`, `invert_001.png`, `greyscale_001.png`, `blur_001.png`, `edge_detection_001.png`.
+- [ ] `Images` next to `RTOSDemo.sln` holds `capture_001.jpg`, `invert_001.jpg`, `greyscale_001.jpg`, `blur_001.jpg`, `edge_detection_001.jpg`.
 - [ ] The images form a chain: invert = colours inverted; greyscale = grey version of the **inverted** image; blur = slightly soft version of that; edge = white lines on black.
 
 4. Close the console window to stop.
@@ -80,7 +80,7 @@ Cycle 1 done in 61 ms
 
 ```
 ===== Pipeline 2 - frame 2 (tick 1001) =====
-[cam] saved Images\capture_001.png
+[cam] saved Images\capture_001.jpg
 Camera Success!
 [tick  1002] Invert task started
 [tick  1003] Gray task started
@@ -110,9 +110,9 @@ Camera Success!
 | Five callbacks: CameraCallback, InvertCallback, GrayCallback, BlurCallback, EdgeCallback | top of each `main.c` |
 | Each callback calls its bridge function, prints "X Success!" or "X Failed!", returns the result | top of each `main.c` |
 | Pipeline 1: Capture → Invert → Grayscale → Blur → Edge every second, each step reads the previous output; one task per callback, run in this order | the five tasks and queues in Pipeline 1 `main.c`; Step 4 |
-| File names exactly: capture_001, invert_001, greyscale_001, blur_001, edge_detection_001 (.png) | `Images` folder |
+| File names exactly: capture_001, invert_001, greyscale_001, blur_001, edge_detection_001 (.jpg) | `Images` folder |
 | Pipeline 2: five tasks; Camera captures every second, then sends the frame to the four processing tasks through queues | `main()` and `vCameraTask` in Pipeline 2 `main.c`; Step 5 |
-| Pipeline 2: all four read capture_001.png and work at the same time | Step 5, start/finish order |
+| Pipeline 2: all four read capture_001.jpg and work at the same time | Step 5, start/finish order |
 
 ## Troubleshooting
 
