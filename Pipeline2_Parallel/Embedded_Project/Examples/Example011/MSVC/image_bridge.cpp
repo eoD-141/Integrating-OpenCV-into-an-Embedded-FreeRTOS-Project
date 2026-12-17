@@ -175,11 +175,11 @@ int img_show_pipeline(int idx)
     char path_edge[260];
     char path_gray[260];
 
-    std::snprintf(path_original, sizeof(path_original), "%scapture_%03d.png", baseDir, idx);
-    std::snprintf(path_invert, sizeof(path_invert), "%sinvert_%03d.png", baseDir, idx);
-    std::snprintf(path_blur, sizeof(path_blur), "%sblur_%03d.png", baseDir, idx);
-    std::snprintf(path_edge, sizeof(path_edge), "%sedge_%03d.png", baseDir, idx);
-    std::snprintf(path_gray, sizeof(path_gray), "%sgray_%03d.png", baseDir, idx);
+    std::snprintf(path_original, sizeof(path_original), "%scapture_%03d.jpg", baseDir, idx);
+    std::snprintf(path_invert, sizeof(path_invert), "%sinvert_%03d.jpg", baseDir, idx);
+    std::snprintf(path_blur, sizeof(path_blur), "%sblur_%03d.jpg", baseDir, idx);
+    std::snprintf(path_edge, sizeof(path_edge), "%sedge_%03d.jpg", baseDir, idx);
+    std::snprintf(path_gray, sizeof(path_gray), "%sgray_%03d.jpg", baseDir, idx);
 
     cv::Mat img_original = cv::imread(path_original, cv::IMREAD_COLOR);
     cv::Mat img_invert = cv::imread(path_invert, cv::IMREAD_COLOR);

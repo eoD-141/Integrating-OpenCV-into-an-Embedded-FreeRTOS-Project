@@ -16,11 +16,11 @@
  */
 
 /* ---------------- Image paths in : Images\\ ---------------- */
-#define CAPTURE_PATH     "Images\\capture_001.png"
-#define INVERT_PATH      "Images\\invert_001.png"
-#define GREYSCALE_PATH   "Images\\greyscale_001.png"
-#define BLUR_PATH        "Images\\blur_001.png"
-#define EDGE_PATH        "Images\\edge_detection_001.png"
+#define CAPTURE_PATH     "Images\\capture_001.jpg"
+#define INVERT_PATH      "Images\\invert_001.jpg"
+#define GREYSCALE_PATH   "Images\\greyscale_001.jpg"
+#define BLUR_PATH        "Images\\blur_001.jpg"
+#define EDGE_PATH        "Images\\edge_detection_001.jpg"
 
 #define CAMERA_PERIOD_MS   1000
 #define STACK_SIZE         (configMINIMAL_STACK_SIZE * 4)
@@ -102,7 +102,7 @@ void vCameraTask(void* pvParameters)
 
     for (;;)
     {
-        /* Do not overwrite capture_001.png before the last frame is finished.
+        /* Do not overwrite capture_001.jpg before the last frame is finished.
            Normally it finished long ago, so this does not block. */
         if (waiting)
         {

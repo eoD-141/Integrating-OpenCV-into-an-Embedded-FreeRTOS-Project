@@ -23,7 +23,7 @@ extern "C" {
 	int img_edge_process(const char* inPath, const char* outPath);
 
 	// Show original + processed images (invert/blur/edge/gray) for a given index.
-	// Uses Images/capture_%03d.png, etc. Returns 0 on success, negative on error.
+	// Uses Images/capture_%03d.jpg, etc. Returns 0 on success, negative on error.
 	int img_show_pipeline(int idx);
 
 #ifdef __cplusplus

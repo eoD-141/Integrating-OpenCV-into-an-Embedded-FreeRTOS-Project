@@ -9,21 +9,21 @@
 
 /*
  * ENAU501 - Milestone 1 - Pipeline 2: one task per operation
- * Camera task (priority 2): every 1000 ms captures capture_001.png and sends a
+ * Camera task (priority 2): every 1000 ms captures capture_001.jpg and sends a
  *   message (frame number + image path) to the queue of each of the four
  *   processing tasks.
  * Invert, Gray, Blur and Edge tasks (priority 1): each waits on its own queue,
  *   reads the captured image and saves its own output. They share the CPU.
  * When a task is finished it sends a message back through the "done" queue,
- *   so the camera never overwrites capture_001.png while a task may still read it.
+ *   so the camera never overwrites capture_001.jpg while a task may still read it.
  */
 
 /* ---------------- Image paths in : Images\\ ---------------- */
-#define CAPTURE_PATH     "Images\\capture_001.png"
-#define INVERT_PATH      "Images\\invert_001.png"
-#define GREYSCALE_PATH   "Images\\greyscale_001.png"
-#define BLUR_PATH        "Images\\blur_001.png"
-#define EDGE_PATH        "Images\\edge_detection_001.png"
+#define CAPTURE_PATH     "Images\\capture_001.jpg"
+#define INVERT_PATH      "Images\\invert_001.jpg"
+#define GREYSCALE_PATH   "Images\\greyscale_001.jpg"
+#define BLUR_PATH        "Images\\blur_001.jpg"
+#define EDGE_PATH        "Images\\edge_detection_001.jpg"
 
 #define CAMERA_PERIOD_MS   1000
 #define STACK_SIZE         (configMINIMAL_STACK_SIZE * 4)

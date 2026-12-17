@@ -42,12 +42,12 @@ Five tasks: Camera (priority 2, every 1000 ticks with `vTaskDelayUntil`) and Inv
 
 `Camera → xInvertQueue → Invert → xGrayQueue → Gray → xBlurQueue → Blur → xEdgeQueue → Edge → xDoneQueue → Camera`
 
-`capture_001.png → invert_001.png → greyscale_001.png → blur_001.png → edge_detection_001.png`
+`capture_001.jpg → invert_001.jpg → greyscale_001.jpg → blur_001.jpg → edge_detection_001.jpg`
 
 A failed step skips the rest of that cycle and reports the frame as finished through `xDoneQueue`.
 
 ## Pipeline 2: one task per operation, in parallel
-Five tasks. The Camera task (priority 2) captures `capture_001.png` every 1000 ticks and sends the frame to one queue per processing task (Invert, Gray, Blur, Edge; priority 1). All four read `capture_001.png` and share the CPU through round-robin time slicing; each writes its own output file and then sends a message to `xDoneQueue` (length 4). Before the next capture the Camera task receives one message per task, so it never overwrites `capture_001.png` while a task may still read it.
+Five tasks. The Camera task (priority 2) captures `capture_001.jpg` every 1000 ticks and sends the frame to one queue per processing task (Invert, Gray, Blur, Edge; priority 1). All four read `capture_001.jpg` and share the CPU through round-robin time slicing; each writes its own output file and then sends a message to `xDoneQueue` (length 4). Before the next capture the Camera task receives one message per task, so it never overwrites `capture_001.jpg` while a task may still read it.
 
 Stack size for every task: `configMINIMAL_STACK_SIZE * 4`.
 
