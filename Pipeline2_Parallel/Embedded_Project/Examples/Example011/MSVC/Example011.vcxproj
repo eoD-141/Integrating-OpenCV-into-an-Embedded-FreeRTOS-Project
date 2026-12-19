@@ -103,14 +103,18 @@
       <WarningLevel>Level3</WarningLevel>
       <Optimization>Disabled</Optimization>
       <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>$(ProjectDir)\..\..\..\Supporting_Functions;$(ProjectDir)\..\..\..\FreeRTOS_Source\portable\MSVC-MingW;$(ProjectDir)\..\..\..\FreeRTOS_Source\include;$(ProjectDir)\..;$(SolutionDir)opencv\build\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)\..\..\..\Supporting_Functions;$(ProjectDir)\..\..\..\FreeRTOS_Source\portable\MSVC-MingW;$(ProjectDir)\..\..\..\FreeRTOS_Source\include;$(ProjectDir)\..;$(SolutionDir)..\..\third_party\opencv-4.12.0\build\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>$(SolutionDir)opencv\build\x64\vc16\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(SolutionDir)..\..\third_party\opencv-4.12.0\build\x64\vc16\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <AdditionalDependencies>opencv_world4120d.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
+    <PreBuildEvent>
+      <Command>if not exist "$(SolutionDir)..\..\third_party\opencv-4.12.0\build\x64\vc16\bin\opencv_world4120d.dll" powershell -NoProfile -ExecutionPolicy Bypass -Command "Expand-Archive -LiteralPath '$(SolutionDir)..\..\third_party\opencv-4.12.0\build\x64\vc16\bin\opencv_world4120d.zip' -DestinationPath '$(SolutionDir)..\..\third_party\opencv-4.12.0\build\x64\vc16\bin' -Force"</Command>
+      <Message>Unpacking opencv_world4120d.dll (first build only)</Message>
+    </PreBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <ClCompile>

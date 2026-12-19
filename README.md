@@ -20,7 +20,7 @@ docs/Manual_Test_Guide.md        # Step-by-step manual test
 verification/                    # Test-run list, tick-rate measurement, debugger stacks
 ```
 
-OpenCV (`opencv/build`, about 900 MB) is not in this repository. Copy the `opencv` folder from the course `Embedded_Project` zip next to `RTOSDemo.sln` in each project before building.
+OpenCV 4.12.0 is included in `third_party/opencv-4.12.0/` (headers, the Debug x64 import library, and the Debug DLL), shared by all three projects, so the repository builds and runs straight after cloning. The DLL is 121 MiB, over GitHub's 100 MiB file limit, so it is stored as `opencv_world4120d.zip`; the first build unpacks it next to the zip with PowerShell. See `third_party/README.md`.
 
 ## Bridge API
 Every bridge function returns `0` on success and a negative value on error.
@@ -72,13 +72,14 @@ All `main.c` files call `vSimulatorSetup()` first. It asks Windows to keep the 1
 - Visual Studio 2022 or newer with "Desktop development with C++"
 
 ## Build & run
-1. Copy `opencv` next to `RTOSDemo.sln` (see above), open `RTOSDemo.sln` and select **Debug | x64**. Accept a retarget prompt if one appears.
+1. Open `RTOSDemo.sln` and select **Debug | x64** (OpenCV is already in `third_party/`, see above). Accept a retarget prompt if one appears.
 2. These settings are already in `Example011.vcxproj.user` / the project (Project → Properties, Debug/x64):
-   - C/C++ → General → Additional Include Directories: ends with `$(SolutionDir)opencv\build\include`
-   - Linker → General → Additional Library Directories: `$(SolutionDir)opencv\build\x64\vc16\lib`
+   - C/C++ → General → Additional Include Directories: ends with `$(SolutionDir)..\..\third_party\opencv-4.12.0\build\include`
+   - Linker → General → Additional Library Directories: `$(SolutionDir)..\..\third_party\opencv-4.12.0\build\x64\vc16\lib`
    - Linker → Input → Additional Dependencies: `opencv_world4120d.lib`
    - Debugging → Working Directory: `$(SolutionDir)`
-   - Debugging → Environment: `PATH=$(SolutionDir)opencv\build\x64\vc16\bin;%PATH%` (Merge Environment: Yes)
+   - Build Events → Pre-Build Event: unpacks `opencv_world4120d.dll` from its zip if it is not there yet
+   - Debugging → Environment: `PATH=$(SolutionDir)..\..\third_party\opencv-4.12.0\build\x64\vc16\bin;%PATH%` (Merge Environment: Yes)
 3. Close any other app that is using the camera (Camera, Teams, Zoom, browser tabs).
 4. Run Build → Rebuild Solution (a warning from `heap_4.c` is expected), then press **Ctrl+F5** and keep the console window visible.
 5. For `Pipeline1_Dynamic`, type the step order in the console when asked (e.g. `2 1 3 4`) and press Enter.
